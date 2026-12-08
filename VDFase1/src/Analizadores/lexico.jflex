@@ -28,25 +28,13 @@ import java.util.LinkedList;
 // definir los simbolos del sistema
 MAS = "+"
 MENOS = "-"
-MULT = "*"
-DIV = "/"
+
 FINCADENA=";"
 
 PAR1="("
 PAR2=")"
 
-//OPERADORES RELACIONALES
-EQUALS="=="
-DIFERENTE="!="
-MENOR_QUE="<"
-MENOR_IGUAL="<="
-MAYOR_QUE=">"
-MAYOR_IGUAL=">="
 
-//LOGICOS
-OR="||"
-AND="&&"
-NOT="!"
 
 BLANCOS = [\ \r\t\n\f]+
 ENTERO = [0-9]+
@@ -90,9 +78,6 @@ IMPRIMIR="Console.Writeline"
 
 <YYINITIAL> {MENOS} { return new Symbol(sym.MENOS, yycolumn, yyline, yytext()); }
 
-<YYINITIAL> {MULT} { return new Symbol(sym.MULT, yycolumn, yyline, yytext()); }
-
-<YYINITIAL> {DIV} { return new Symbol(sym.DIV, yycolumn, yyline, yytext()); }
 
 <YYINITIAL> {PAR1} { return new Symbol(sym.PAR1, yycolumn, yyline, yytext()); }
 

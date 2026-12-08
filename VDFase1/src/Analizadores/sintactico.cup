@@ -1,64 +1,70 @@
 package Analizadores;
+
+//importaciones
 import java_cup.runtime.Symbol;
+import java.util.LinkedList;
+import java.util.HashMap;
+import abstracto.Instruccion;
+import simbolo.Tipo;
+import simbolo.TipoDato;
+import excepciones.Errores;
 
+import expresiones.Nativo;
+import expresiones.Aritmeticas;
+import expresiones.OperadoresAritmeticos;
 
-parser code
-{:
-    scanner s;
-    parser(scanner s) { this.s = s; }
+// Código del parser
+parser code {:
 
-    public void syntax_error(Symbol s){
-        System.out.println("Error Sintactico en la linea " +
-        (s.left) + " y columna " + (s.right) +
-        ". No se esperaba el componente: " + (s.value) + ".");
+    public void syntax_error(Symbol s) {
+        System.out.println("Error sintáctico: " + s.value
+            + " Línea: " + s.left
+            + " Columna: " + s.right);
     }
 
-    public void unrecovered_syntax_error(Symbol s){
-        System.out.println("Error Sintactico no recuperable en la linea " +
-        (s.left) + " y columna " + (s.right) +
-        ". No se esperaba el componente: " + (s.value) + ".");
+    public void unrecovered_syntax_error(Symbol s) {
+        System.out.println("Error sintáctico irrecuperable: "
+            + s.value);
     }
 
-:}
+:};
 
 action code
 {:
-    String consola="";
 :}
 
+// Declaración de terminales
+terminal String CADENA, ENTERO, DECIMAL,ID,CHAR;
+terminal MAS, MENOS,PAR1, PAR2, LLAVE1, LLAVE2,FINCADENA,IMPRIMIR;
 
-terminal String CADENA, ENTERO, DECIMAL,CHAR,ID;
-terminal FINCADENA, IMPRIMIR;
-terminal MAS, MENOS, MULT, DIV,PAR1,PAR2;
 
-nonterminal INICIO;
-nonterminal INSTRUCCIONES, INSTRUCCION;
-nonterminal Double EXPRESION;
+// Declaración de no terminales
+nonterminal LinkedList<Instruccion> INICIO, INSTRUCCIONES;
+nonterminal Instruccion INSTRUCCION;
+nonterminal Instruccion EXPRESION;
 
-//PRECEDENCIAS
+// Precedencia y asociatividad
 precedence left MAS, MENOS;
-precedence left MULT, DIV;
 
+// Producción inicial
 start with INICIO;
 
-// ESCRIBIR LA GRAMATICA
-INICIO ::= INSTRUCCIONES    {: RESULT=consola; :}
+INICIO ::= INSTRUCCIONES:a      {:   RESULT = a;   :}        
 ;
 
-INSTRUCCIONES ::= INSTRUCCIONES INSTRUCCION
-                | INSTRUCCION
+INSTRUCCIONES ::= INSTRUCCIONES:a INSTRUCCION:b    {: RESULT = a; RESULT.add(b); :}
+                | INSTRUCCION:a                  {: RESULT = new LinkedList<>(); RESULT.add(a); :}
+;
+INSTRUCCION ::= IMPRIMIR PAR1 EXPRESION:a PAR2 FINCADENA       {:  RESULT=a;   :}
 ;
 
-INSTRUCCION ::= IMPRIMIR PAR1 EXPRESION:e PAR2 FINCADENA  {: consola+=e+"\n"; :}
-              | IMPRIMIR PAR1 CADENA:c PAR2 FINCADENA     {: consola+=c+"\n"; :}
-             
+EXPRESION ::= EXPRESION:a MAS EXPRESION:b {: RESULT= new Aritmeticas(a,b,OperadoresAritmeticos.SUMA, aleft, aright); :}
+            | EXPRESION:a MENOS EXPRESION:b {: RESULT= new Aritmeticas(a,b,OperadoresAritmeticos.RESTA, aleft, aright); :}
+            | PAR1 EXPRESION:a PAR2 {: RESULT= a; :}
+            | ENTERO:a      {: RESULT= new Nativo(Integer.parseInt(a),new Tipo(TipoDato.ENTERO),aleft,aright); :}
+            | DECIMAL:a     {: RESULT= new Nativo(Double.parseDouble(a),new Tipo(TipoDato.DECIMAL),aleft,aright); :}
+            | CADENA:a       {: RESULT= new Nativo(a,new Tipo(TipoDato.CADENA),aleft,aright); :}
+            | CHAR:a       {:   RESULT = new Nativo(a, new Tipo(TipoDato.CARACTER), aleft, aright );    :} 
 ;
 
-EXPRESION ::= 
-             EXPRESION:a MAS EXPRESION:b     {: RESULT = a + b; :}
-            | EXPRESION:a MENOS EXPRESION:b   {: RESULT = a - b; :}
-            | EXPRESION:a MULT EXPRESION:b    {: RESULT = a * b; :}
-            | EXPRESION:a DIV EXPRESION:b     {: RESULT = a / b; :}                  
-            | ENTERO:e                        {: RESULT = new Double(e); :}
-            | DECIMAL:e                       {: RESULT = new Double(e); :}
-;
+

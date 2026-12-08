@@ -10,35 +10,35 @@ public class sym {
   /* terminals */
   public static final int CADENA = 2;
   public static final int DECIMAL = 4;
-  public static final int MENOS = 10;
-  public static final int MULT = 11;
+  public static final int MENOS = 8;
+  public static final int LLAVE2 = 12;
   public static final int ENTERO = 3;
+  public static final int LLAVE1 = 11;
   public static final int EOF = 0;
-  public static final int MAS = 9;
-  public static final int PAR2 = 14;
-  public static final int PAR1 = 13;
-  public static final int DIV = 12;
-  public static final int FINCADENA = 7;
-  public static final int ID = 6;
+  public static final int MAS = 7;
+  public static final int PAR2 = 10;
+  public static final int PAR1 = 9;
+  public static final int FINCADENA = 13;
+  public static final int ID = 5;
   public static final int error = 1;
-  public static final int IMPRIMIR = 8;
-  public static final int CHAR = 5;
+  public static final int IMPRIMIR = 14;
+  public static final int CHAR = 6;
   public static final String[] terminalNames = new String[] {
   "EOF",
   "error",
   "CADENA",
   "ENTERO",
   "DECIMAL",
-  "CHAR",
   "ID",
-  "FINCADENA",
-  "IMPRIMIR",
+  "CHAR",
   "MAS",
   "MENOS",
-  "MULT",
-  "DIV",
   "PAR1",
-  "PAR2"
+  "PAR2",
+  "LLAVE1",
+  "LLAVE2",
+  "FINCADENA",
+  "IMPRIMIR"
   };
 }
 
