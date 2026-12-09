@@ -12,6 +12,8 @@ import excepciones.Errores;
 import expresiones.Nativo;
 import expresiones.Aritmeticas;
 import expresiones.OperadoresAritmeticos;
+import expresiones.Relacionales;
+import expresiones.OperadoresRelacionales;
 
 // Código del parser
 parser code {:
@@ -35,8 +37,9 @@ action code
 
 // Declaración de terminales
 terminal String CADENA, ENTERO, DECIMAL,ID,CHAR;
-terminal MAS, MENOS,PAR1, PAR2, LLAVE1, LLAVE2,FINCADENA,IMPRIMIR;
-
+terminal MAS, MENOS,PAR1, PAR2, LLAVE1, LLAVE2, FINCADENA, MAYOR_QUE, IGUALDAD;
+terminal IMPRIMIR;
+terminal UMENOS;
 
 // Declaración de no terminales
 nonterminal LinkedList<Instruccion> INICIO, INSTRUCCIONES;
@@ -44,7 +47,9 @@ nonterminal Instruccion INSTRUCCION;
 nonterminal Instruccion EXPRESION;
 
 // Precedencia y asociatividad
+precedence left IGUALDAD, MAYOR_QUE;
 precedence left MAS, MENOS;
+precedence right UMENOS;
 
 // Producción inicial
 start with INICIO;
@@ -58,8 +63,11 @@ INSTRUCCIONES ::= INSTRUCCIONES:a INSTRUCCION:b    {: RESULT = a; RESULT.add(b);
 INSTRUCCION ::= IMPRIMIR PAR1 EXPRESION:a PAR2 FINCADENA       {:  RESULT=a;   :}
 ;
 
-EXPRESION ::= EXPRESION:a MAS EXPRESION:b {: RESULT= new Aritmeticas(a,b,OperadoresAritmeticos.SUMA, aleft, aright); :}
+EXPRESION ::= MENOS EXPRESION:a {: RESULT= new Aritmeticas(a, OperadoresAritmeticos.NEGACION, aleft, aright); :} %prec UMENOS
+            |EXPRESION:a MAS EXPRESION:b {: RESULT= new Aritmeticas(a,b,OperadoresAritmeticos.SUMA, aleft, aright); :}
             | EXPRESION:a MENOS EXPRESION:b {: RESULT= new Aritmeticas(a,b,OperadoresAritmeticos.RESTA, aleft, aright); :}
+            | EXPRESION:a IGUALDAD EXPRESION:b {: RESULT= new Relacionales(a,b,OperadoresRelacionales.IGUAL_IGUAL, aleft, aright); :}
+            | EXPRESION:a MAYOR_QUE EXPRESION:b {: RESULT= new Relacionales(a,b,OperadoresRelacionales.MAYOR, aleft, aright); :}
             | PAR1 EXPRESION:a PAR2 {: RESULT= a; :}
             | ENTERO:a      {: RESULT= new Nativo(Integer.parseInt(a),new Tipo(TipoDato.ENTERO),aleft,aright); :}
             | DECIMAL:a     {: RESULT= new Nativo(Double.parseDouble(a),new Tipo(TipoDato.DECIMAL),aleft,aright); :}

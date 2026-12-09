@@ -25,7 +25,8 @@ public class VDFase1 {
         
         try {
             String texto = """
-                           Console.Writeline(5+5+5+5+5+5+5+5-20);
+                           Console.Writeline(-(-5));
+                            
                            
                           
                            """;

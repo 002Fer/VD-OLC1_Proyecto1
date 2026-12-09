@@ -7,8 +7,8 @@ package expresiones;
 import abstracto.Instruccion;
 import excepciones.Errores;
 import simbolo.Arbol;
-import simbolo.Tipo;
 import simbolo.TablaSimbolo;
+import simbolo.Tipo;
 import simbolo.TipoDato;
 
 /**
@@ -19,28 +19,47 @@ public class Aritmeticas extends Instruccion {
     private Instruccion operador1;
     private Instruccion operador2;
     private OperadoresAritmeticos operacion;
+    private Instruccion opUnico;
+
+    public Aritmeticas(Instruccion opUnico, OperadoresAritmeticos operacion, int linea, int columna) {
+        super(new Tipo(TipoDato.ENTERO), linea, columna);
+        this.opUnico = opUnico;
+        this.operacion = operacion;
+        
+    }
 
     
     
-    public Aritmeticas(Instruccion operador1, Instruccion operador2, OperadoresAritmeticos operacion, int linea, int col) {
-        super(new Tipo(TipoDato.ENTERO), linea, col);
+    public Aritmeticas(Instruccion operador1, Instruccion operador2, OperadoresAritmeticos operacion, int linea, int columna) {
+        super(new Tipo(TipoDato.ENTERO), linea, columna);
         this.operador1 = operador1;
         this.operador2 = operador2;
         this.operacion = operacion;
+
+        
         
     }
 
     @Override
     public Object interpretar(Arbol arbol, TablaSimbolo tabla) {
-            Object opIzq = null, opDer = null;
-            opIzq = this.operador1.interpretar(arbol, tabla);
-            if (opIzq instanceof Errores) {
-                return opIzq;
+            Object opIzq = null, opDer = null, unico=null;
+
+            if(this.opUnico != null){
+                unico= this.opUnico.interpretar(arbol, tabla);
+                if( unico instanceof  Errores){
+                    return unico;
+                }
+            }else {
+                opIzq = this.operador1.interpretar(arbol, tabla);
+                if (opIzq instanceof Errores) {
+                    return opIzq;
+                }
+                opDer = this.operador2.interpretar(arbol, tabla);
+                if (opDer instanceof Errores) {
+                    return opDer;
             }
-            opDer = this.operador2.interpretar(arbol, tabla);
-            if (opDer instanceof Errores) {
-                return opDer;
             }
+            
         
 
         return switch (operacion) {
@@ -50,8 +69,9 @@ public class Aritmeticas extends Instruccion {
             case RESTA ->
                 this.resta(opIzq, opDer);
             
-            
-            
+            case NEGACION ->
+                this.negacion(unico);
+                            
             default ->
                 new Errores("SEMANTICO", "Operador invalido", this.linea, this.columna);
         };
@@ -150,6 +170,19 @@ public class Aritmeticas extends Instruccion {
         }
         
         }
+        public Object negacion(Object op1) {
+        var opU = this.opUnico.tipo.getTipo();
+        switch (opU) {
+            case TipoDato.ENTERO -> {
+                this.tipo.setTipo(TipoDato.ENTERO);
+                return (int) op1 * -1;
+            }
+            
+            default -> {
+                return new Errores("SEMANTICO", "Negacion erronea", this.linea, this.columna);
+            }
+        }
+    }
     
 
 

@@ -1,17 +1,17 @@
 package Analizadores;
+
 //importaciones
 import java_cup.runtime.Symbol;
-import java.util.LinkedList;
-
 %%
-//definicion de variables
-%{
-    //Aca van las listas de errores y de los tokens
-%}
-// Definiciones iniciales
+
+//definicion de listas o cualquier otro necesario para los tokens o errores
+
+//definiciones iniciales de flex
+
 %init{
     yyline = 1;
     yycolumn = 1;
+
 %init}
 
 //declaraciones de caracteristicas de jflex
@@ -26,66 +26,74 @@ import java.util.LinkedList;
 %ignorecase
 
 // definir los simbolos del sistema
+PAR1 = "("
+PAR2 = ")"
+LLAVE1="{"
+LLAVE2="}"
+FINCADENA = ";"
+IGUALDAD= "=="
+MAYOR_QUE= ">"
+
 MAS = "+"
 MENOS = "-"
-
-FINCADENA=";"
-
-PAR1="("
-PAR2=")"
-
 
 
 BLANCOS = [\ \r\t\n\f]+
 ENTERO = [0-9]+
 DECIMAL = [0-9]+"."[0-9]+
-ID=[a-zA-Z][a-zA-Z0-9_]*
+ID=[a-zA-z][a-zA-Z0-9_]*
 CADENA = [\"]([^\"])*[\"]
-
 CHAR = \'(\\.|[^\\'])\'
 
-COMENTARIO_SIMPLE = "//"[^\n]*
-COMENTARIO_MULTILINEA = "/*"([^*]|\*+[^*/])*"*"+"/"
 
-//PALABRAS RESERVADAS
+// palabras reservadas
 IMPRIMIR="Console.Writeline"
 
+// Definiciones de comentarios
+COMENTARIO_SIMPLE = "//"[^\n]*
+COMENTARIO_MULTILINEA = "/*"([^*]|\*+[^*/])*"*"+"/"
 %%
+
+
+
 
 <YYINITIAL> {COMENTARIO_SIMPLE} {} // Ignorar comentarios de una línea
 <YYINITIAL> {COMENTARIO_MULTILINEA} {} // Ignorar comentarios multilínea
 
-<YYINITIAL> {IMPRIMIR} { return new Symbol(sym.IMPRIMIR, yycolumn, yyline, yytext()); }
+<YYINITIAL> {IMPRIMIR} {return new Symbol(sym.IMPRIMIR, yyline, yycolumn,yytext());}
 
-<YYINITIAL> {ID} { return new Symbol(sym.ID, yycolumn, yyline, yytext()); }
-
-<YYINITIAL> {DECIMAL} { return new Symbol(sym.DECIMAL, yycolumn, yyline, yytext()); }
-
-<YYINITIAL> {ENTERO} { return new Symbol(sym.ENTERO, yycolumn, yyline, yytext()); }
-
-<YYINITIAL> {CADENA} { 
+//Expresiones regulares
+<YYINITIAL> {ID} {return new Symbol(sym.ID, yyline, yycolumn,yytext());}
+<YYINITIAL> {DECIMAL}   {return new Symbol(sym.DECIMAL, yyline, yycolumn,yytext());}
+<YYINITIAL> {ENTERO}    {return new Symbol(sym.ENTERO, yyline, yycolumn,yytext());}
+<YYINITIAL> {CADENA} {
     String cadena = yytext();
-    cadena = cadena.substring(1, cadena.length() - 1);
-    return new Symbol(sym.CADENA, yycolumn, yyline, cadena); 
-}
-
-<YYINITIAL> {CHAR} { return new Symbol(sym.CHAR, yycolumn, yyline, yytext()); }
-
-<YYINITIAL> {FINCADENA} { return new Symbol(sym.FINCADENA, yycolumn, yyline, yytext()); }
-
-//operadores aritmeticos
-<YYINITIAL> {MAS} { return new Symbol(sym.MAS, yycolumn, yyline, yytext()); }
-
-<YYINITIAL> {MENOS} { return new Symbol(sym.MENOS, yycolumn, yyline, yytext()); }
+    cadena = cadena.substring(1, cadena.length()-1);
+    return new Symbol(sym.CADENA, yyline, yycolumn,cadena);
+    }
+<YYINITIAL> {CHAR} {return new Symbol(sym.CHAR, yyline, yycolumn,yytext());}
 
 
-<YYINITIAL> {PAR1} { return new Symbol(sym.PAR1, yycolumn, yyline, yytext()); }
+//Simbolos a usar en el analizador
 
-<YYINITIAL> {PAR2} { return new Symbol(sym.PAR2, yycolumn, yyline, yytext()); }
+<YYINITIAL> {MAS}       {return new Symbol(sym.MAS, yyline, yycolumn,yytext());}
+<YYINITIAL> {MENOS}     { return new Symbol(sym.MENOS, yyline, yycolumn,yytext());}
 
+<YYINITIAL> {PAR1}      {
+                        return new Symbol(sym.PAR1, yyline, yycolumn,yytext());
+                        }
+<YYINITIAL> {PAR2}      {
+                        return new Symbol(sym.PAR2, yyline, yycolumn,yytext());
+                        }
+<YYINITIAL> {LLAVE1}      {return new Symbol(sym.LLAVE1, yyline, yycolumn,yytext());}
+<YYINITIAL> {LLAVE2}      {return new Symbol(sym.LLAVE2, yyline, yycolumn,yytext());}
+<YYINITIAL> {FINCADENA}   {return new Symbol(sym.FINCADENA, yyline, yycolumn,yytext());}
 
-<YYINITIAL> {BLANCOS} {} // Ignorar espacios en blanco
+<YYINITIAL> {IGUALDAD}      {return new Symbol(sym.IGUALDAD, yyline, yycolumn,yytext());}
+<YYINITIAL> {MAYOR_QUE}   {return new Symbol(sym.MAYOR_QUE, yyline, yycolumn,yytext());}
 
-<YYINITIAL> . { 
-    System.out.print("Símbolo no reconocido: " + yytext()); 
+<YYINITIAL> {BLANCOS}   {}
+<YYINITIAL> . {
+               System.out.println("El caracter "+
+                yytext()+" NO pertenece al lenguaje"+ yyline+ yycolumn);
 }

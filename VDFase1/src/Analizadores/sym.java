@@ -8,21 +8,24 @@ package Analizadores;
 /** CUP generated class containing symbol constants. */
 public class sym {
   /* terminals */
-  public static final int CADENA = 2;
-  public static final int DECIMAL = 4;
   public static final int MENOS = 8;
-  public static final int LLAVE2 = 12;
-  public static final int ENTERO = 3;
-  public static final int LLAVE1 = 11;
-  public static final int EOF = 0;
-  public static final int MAS = 7;
-  public static final int PAR2 = 10;
-  public static final int PAR1 = 9;
-  public static final int FINCADENA = 13;
-  public static final int ID = 5;
-  public static final int error = 1;
-  public static final int IMPRIMIR = 14;
+  public static final int CADENA = 2;
   public static final int CHAR = 6;
+  public static final int FINCADENA = 13;
+  public static final int DECIMAL = 4;
+  public static final int IMPRIMIR = 16;
+  public static final int MAYOR_QUE = 14;
+  public static final int UMENOS = 17;
+  public static final int ID = 5;
+  public static final int IGUALDAD = 15;
+  public static final int EOF = 0;
+  public static final int error = 1;
+  public static final int PAR2 = 10;
+  public static final int LLAVE2 = 12;
+  public static final int PAR1 = 9;
+  public static final int LLAVE1 = 11;
+  public static final int ENTERO = 3;
+  public static final int MAS = 7;
   public static final String[] terminalNames = new String[] {
   "EOF",
   "error",
@@ -38,7 +41,10 @@ public class sym {
   "LLAVE1",
   "LLAVE2",
   "FINCADENA",
-  "IMPRIMIR"
+  "MAYOR_QUE",
+  "IGUALDAD",
+  "IMPRIMIR",
+  "UMENOS"
   };
 }
 

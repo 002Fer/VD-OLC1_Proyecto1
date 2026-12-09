@@ -13,5 +13,6 @@ public enum OperadoresAritmeticos {
     RESTA,
     MULTIPLICACION,
     DIVISION,
-    MODULO
+    MODULO,
+    NEGACION
 }

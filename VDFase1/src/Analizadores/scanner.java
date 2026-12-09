@@ -3,10 +3,9 @@
 // source: src/Analizadores/lexico.jflex
 
 package Analizadores;
+
 //importaciones
 import java_cup.runtime.Symbol;
-import java.util.LinkedList;
-
 
 @SuppressWarnings("fallthrough")
 public class scanner implements java_cup.runtime.Scanner {
@@ -37,11 +36,11 @@ public class scanner implements java_cup.runtime.Scanner {
      0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  3,  4,  4,  0,  0, 
      0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 
      1,  0,  5,  0,  0,  0,  0,  6,  7,  8,  9, 10,  0, 11, 12, 13, 
-    14, 14, 14, 14, 14, 14, 14, 14, 14, 14,  0, 15,  0,  0,  0,  0, 
-     0, 16, 16, 17, 16, 18, 16, 16, 16, 19, 16, 16, 20, 16, 21, 22, 
-    16, 16, 23, 24, 25, 16, 16, 26, 16, 16, 16,  0, 27,  0,  0, 28, 
-     0, 16, 16, 17, 16, 18, 16, 16, 16, 19, 16, 16, 20, 16, 21, 22, 
-    16, 16, 23, 24, 25, 16, 16, 26, 16, 16, 16,  0,  0,  0,  0,  0, 
+    14, 14, 14, 14, 14, 14, 14, 14, 14, 14,  0, 15,  0, 16, 17,  0, 
+     0, 18, 18, 19, 18, 20, 18, 18, 18, 21, 18, 18, 22, 18, 23, 24, 
+    18, 18, 25, 26, 27, 18, 18, 28, 18, 18, 18, 29, 30, 29, 29, 18, 
+    29, 18, 18, 19, 18, 20, 18, 18, 18, 21, 18, 18, 22, 18, 23, 24, 
+    18, 18, 25, 26, 27, 18, 18, 28, 18, 18, 18, 31,  0, 32,  0,  0, 
      0,  0,  0,  0,  0,  3,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 
      0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 
      0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 
@@ -59,12 +58,12 @@ public class scanner implements java_cup.runtime.Scanner {
 
   private static final String ZZ_ACTION_PACKED_0 =
     "\1\0\1\1\1\2\2\1\1\3\1\4\1\5\1\6"+
-    "\1\1\1\7\1\10\2\11\1\0\1\12\3\0\1\2"+
-    "\1\0\1\11\1\13\1\0\1\14\1\11\1\2\4\11"+
-    "\11\0\1\15";
+    "\1\1\1\7\1\10\1\1\1\11\2\12\1\13\1\14"+
+    "\1\0\1\15\3\0\1\2\1\0\1\16\1\12\1\17"+
+    "\1\0\1\20\1\12\1\2\4\12\11\0\1\21";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[41];
+    int [] result = new int[46];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -89,15 +88,15 @@ public class scanner implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ROWMAP = zzUnpackRowMap();
 
   private static final String ZZ_ROWMAP_PACKED_0 =
-    "\0\0\0\35\0\72\0\127\0\164\0\35\0\35\0\35"+
-    "\0\35\0\221\0\256\0\35\0\313\0\350\0\127\0\35"+
-    "\0\u0105\0\u0122\0\u013f\0\u015c\0\u0179\0\u0196\0\35\0\u01b3"+
-    "\0\u0179\0\u01d0\0\35\0\u01ed\0\u020a\0\u0227\0\u0244\0\u0261"+
-    "\0\u027e\0\u029b\0\u02b8\0\u02d5\0\u02f2\0\u030f\0\u032c\0\u0349"+
-    "\0\35";
+    "\0\0\0\41\0\102\0\143\0\204\0\41\0\41\0\41"+
+    "\0\41\0\245\0\306\0\41\0\347\0\41\0\u0108\0\u0129"+
+    "\0\41\0\41\0\143\0\41\0\u014a\0\u016b\0\u018c\0\u01ad"+
+    "\0\u01ce\0\41\0\u01ef\0\41\0\u0210\0\u01ce\0\u0231\0\41"+
+    "\0\u0252\0\u0273\0\u0294\0\u02b5\0\u02d6\0\u02f7\0\u0318\0\u0339"+
+    "\0\u035a\0\u037b\0\u039c\0\u03bd\0\u03de\0\41";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[41];
+    int [] result = new int[46];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -122,25 +121,24 @@ public class scanner implements java_cup.runtime.Scanner {
   private static final String ZZ_TRANS_PACKED_0 =
     "\1\2\2\3\1\0\1\3\1\4\1\5\1\6\1\7"+
     "\1\2\1\10\1\11\1\2\1\12\1\13\1\14\1\15"+
-    "\1\16\11\15\2\2\36\0\2\3\1\0\1\3\30\0"+
-    "\5\17\1\20\27\17\6\21\1\0\24\21\1\22\1\21"+
-    "\11\0\1\23\3\0\1\24\33\0\1\25\1\0\1\13"+
-    "\34\0\1\15\1\0\13\15\1\0\1\15\16\0\1\15"+
-    "\1\0\6\15\1\26\4\15\1\0\1\15\6\0\1\27"+
-    "\26\0\2\21\3\0\30\21\11\23\1\30\23\23\2\24"+
-    "\1\0\32\24\16\0\1\31\34\0\1\15\1\0\5\15"+
-    "\1\32\5\15\1\0\1\15\11\23\1\30\3\23\1\33"+
-    "\17\23\16\0\1\15\1\0\10\15\1\34\2\15\1\0"+
-    "\1\15\16\0\1\15\1\0\6\15\1\35\4\15\1\0"+
-    "\1\15\16\0\1\15\1\0\4\15\1\36\6\15\1\0"+
-    "\1\15\16\0\1\15\1\0\2\15\1\37\10\15\1\0"+
-    "\1\15\14\0\1\40\1\0\1\15\1\0\13\15\1\0"+
-    "\1\15\32\0\1\41\31\0\1\42\30\0\1\43\42\0"+
-    "\1\44\25\0\1\45\36\0\1\46\33\0\1\47\36\0"+
-    "\1\50\31\0\1\51\12\0";
+    "\1\16\1\17\1\20\13\17\1\21\1\22\42\0\2\3"+
+    "\1\0\1\3\34\0\5\23\1\24\33\23\6\25\1\0"+
+    "\27\25\1\26\2\25\11\0\1\27\3\0\1\30\37\0"+
+    "\1\31\1\0\1\13\42\0\1\32\36\0\1\17\3\0"+
+    "\13\17\22\0\1\17\3\0\6\17\1\33\4\17\12\0"+
+    "\1\34\32\0\2\25\3\0\34\25\11\27\1\35\27\27"+
+    "\2\30\1\0\36\30\16\0\1\36\40\0\1\17\3\0"+
+    "\5\17\1\37\5\17\4\0\11\27\1\35\3\27\1\40"+
+    "\23\27\16\0\1\17\3\0\10\17\1\41\2\17\22\0"+
+    "\1\17\3\0\6\17\1\42\4\17\22\0\1\17\3\0"+
+    "\4\17\1\43\6\17\22\0\1\17\3\0\2\17\1\44"+
+    "\10\17\20\0\1\45\1\0\1\17\3\0\13\17\40\0"+
+    "\1\46\35\0\1\47\34\0\1\50\46\0\1\51\31\0"+
+    "\1\52\42\0\1\53\37\0\1\54\42\0\1\55\35\0"+
+    "\1\56\14\0";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[870];
+    int [] result = new int[1023];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -183,12 +181,12 @@ public class scanner implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ATTRIBUTE = zzUnpackAttribute();
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
-    "\1\0\1\11\3\1\4\11\2\1\1\11\2\1\1\0"+
-    "\1\11\3\0\1\1\1\0\1\1\1\11\1\0\2\1"+
-    "\1\11\4\1\11\0\1\11";
+    "\1\0\1\11\3\1\4\11\2\1\1\11\1\1\1\11"+
+    "\2\1\2\11\1\0\1\11\3\0\1\1\1\0\1\11"+
+    "\1\1\1\11\1\0\2\1\1\11\4\1\11\0\1\11";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[41];
+    int [] result = new int[46];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -263,9 +261,6 @@ public class scanner implements java_cup.runtime.Scanner {
   /** Whether the user-EOF-code has already been executed. */
   private boolean zzEOFDone;
 
-  /* user code: */
-    //Aca van las listas de errores y de los tokens
-
 
   /**
    * Creates a new scanner
@@ -275,6 +270,7 @@ public class scanner implements java_cup.runtime.Scanner {
   public scanner(java.io.Reader in) {
       yyline = 1;
     yycolumn = 1;
+
     this.zzReader = in;
   }
 
@@ -694,72 +690,93 @@ public class scanner implements java_cup.runtime.Scanner {
       else {
         switch (zzAction < 0 ? zzAction : ZZ_ACTION[zzAction]) {
           case 1:
-            { System.out.print("Símbolo no reconocido: " + yytext());
+            { System.out.println("El caracter "+
+                yytext()+" NO pertenece al lenguaje"+ yyline+ yycolumn);
             }
           // fall through
-          case 14: break;
+          case 18: break;
           case 2:
             { 
             }
           // fall through
-          case 15: break;
-          case 3:
-            { return new Symbol(sym.PAR1, yycolumn, yyline, yytext());
-            }
-          // fall through
-          case 16: break;
-          case 4:
-            { return new Symbol(sym.PAR2, yycolumn, yyline, yytext());
-            }
-          // fall through
-          case 17: break;
-          case 5:
-            { return new Symbol(sym.MAS, yycolumn, yyline, yytext());
-            }
-          // fall through
-          case 18: break;
-          case 6:
-            { return new Symbol(sym.MENOS, yycolumn, yyline, yytext());
-            }
-          // fall through
           case 19: break;
-          case 7:
-            { return new Symbol(sym.ENTERO, yycolumn, yyline, yytext());
+          case 3:
+            { return new Symbol(sym.PAR1, yyline, yycolumn,yytext());
             }
           // fall through
           case 20: break;
-          case 8:
-            { return new Symbol(sym.FINCADENA, yycolumn, yyline, yytext());
+          case 4:
+            { return new Symbol(sym.PAR2, yyline, yycolumn,yytext());
             }
           // fall through
           case 21: break;
-          case 9:
-            { return new Symbol(sym.ID, yycolumn, yyline, yytext());
+          case 5:
+            { return new Symbol(sym.MAS, yyline, yycolumn,yytext());
             }
           // fall through
           case 22: break;
-          case 10:
-            { String cadena = yytext();
-    cadena = cadena.substring(1, cadena.length() - 1);
-    return new Symbol(sym.CADENA, yycolumn, yyline, cadena);
+          case 6:
+            { return new Symbol(sym.MENOS, yyline, yycolumn,yytext());
             }
           // fall through
           case 23: break;
-          case 11:
-            { return new Symbol(sym.CHAR, yycolumn, yyline, yytext());
+          case 7:
+            { return new Symbol(sym.ENTERO, yyline, yycolumn,yytext());
             }
           // fall through
           case 24: break;
-          case 12:
-            { return new Symbol(sym.DECIMAL, yycolumn, yyline, yytext());
+          case 8:
+            { return new Symbol(sym.FINCADENA, yyline, yycolumn,yytext());
             }
           // fall through
           case 25: break;
-          case 13:
-            { return new Symbol(sym.IMPRIMIR, yycolumn, yyline, yytext());
+          case 9:
+            { return new Symbol(sym.MAYOR_QUE, yyline, yycolumn,yytext());
             }
           // fall through
           case 26: break;
+          case 10:
+            { return new Symbol(sym.ID, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 27: break;
+          case 11:
+            { return new Symbol(sym.LLAVE1, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 28: break;
+          case 12:
+            { return new Symbol(sym.LLAVE2, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 29: break;
+          case 13:
+            { String cadena = yytext();
+    cadena = cadena.substring(1, cadena.length()-1);
+    return new Symbol(sym.CADENA, yyline, yycolumn,cadena);
+            }
+          // fall through
+          case 30: break;
+          case 14:
+            { return new Symbol(sym.IGUALDAD, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 31: break;
+          case 15:
+            { return new Symbol(sym.CHAR, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 32: break;
+          case 16:
+            { return new Symbol(sym.DECIMAL, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 33: break;
+          case 17:
+            { return new Symbol(sym.IMPRIMIR, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 34: break;
           default:
             zzScanError(ZZ_NO_MATCH);
         }
