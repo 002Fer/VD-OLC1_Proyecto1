@@ -14,7 +14,11 @@ import expresiones.Aritmeticas;
 import expresiones.OperadoresAritmeticos;
 import expresiones.Relacionales;
 import expresiones.OperadoresRelacionales;
+import expresiones.AccesoVar;
 
+import instrucciones.Asignacion;
+import instrucciones.Declaracion;
+import instrucciones.Imprimir;
 // Código del parser
 parser code {:
 
@@ -37,7 +41,8 @@ action code
 
 // Declaración de terminales
 terminal String CADENA, ENTERO, DECIMAL,ID,CHAR;
-terminal MAS, MENOS,PAR1, PAR2, LLAVE1, LLAVE2, FINCADENA, MAYOR_QUE, IGUALDAD;
+terminal STRING, INT;
+terminal MAS, MENOS,PAR1, PAR2, LLAVE1, LLAVE2, FINCADENA, MAYOR_QUE, IGUALDAD, IGUAL;
 terminal IMPRIMIR;
 terminal UMENOS;
 
@@ -45,6 +50,8 @@ terminal UMENOS;
 nonterminal LinkedList<Instruccion> INICIO, INSTRUCCIONES;
 nonterminal Instruccion INSTRUCCION;
 nonterminal Instruccion EXPRESION;
+nonterminal Instruccion INS_IMPRIMIR,DECLARACION_VAR,ASIGNACION_VAR;
+nonterminal Tipo TIPOS;
 
 // Precedencia y asociatividad
 precedence left IGUALDAD, MAYOR_QUE;
@@ -60,7 +67,29 @@ INICIO ::= INSTRUCCIONES:a      {:   RESULT = a;   :}
 INSTRUCCIONES ::= INSTRUCCIONES:a INSTRUCCION:b    {: RESULT = a; RESULT.add(b); :}
                 | INSTRUCCION:a                  {: RESULT = new LinkedList<>(); RESULT.add(a); :}
 ;
-INSTRUCCION ::= IMPRIMIR PAR1 EXPRESION:a PAR2 FINCADENA       {:  RESULT=a;   :}
+INSTRUCCION ::= INS_IMPRIMIR:a FINCADENA       {:  RESULT=a;   :}
+                |DECLARACION_VAR:a FINCADENA   {:  RESULT=a;   :}
+                |ASIGNACION_VAR:a FINCADENA    {:  RESULT=a;   :}
+                //INS_IF
+                //INST_FOR
+                //INS_WHILE
+;
+INS_IMPRIMIR::= IMPRIMIR PAR1 EXPRESION:a PAR2  {: RESULT = new Imprimir(a,aleft, aright);:}
+
+;     
+
+DECLARACION_VAR::= TIPOS:a ID:b IGUAL EXPRESION:c {: RESULT=  new Declaracion(b,c,a,aleft, aright); :}
+;
+
+TIPOS::= INT  {: RESULT= new Tipo(TipoDato.ENTERO); :}
+        |STRING {: RESULT= new Tipo(TipoDato.CADENA); :}
+        //BOOL
+        //DOUBLE
+        //CHAR
+;
+
+
+ASIGNACION_VAR::= ID:a IGUAL EXPRESION:b {:  RESULT = new Asignacion(a,b,aleft, aright); :}
 ;
 
 EXPRESION ::= MENOS EXPRESION:a {: RESULT= new Aritmeticas(a, OperadoresAritmeticos.NEGACION, aleft, aright); :} %prec UMENOS
@@ -73,6 +102,7 @@ EXPRESION ::= MENOS EXPRESION:a {: RESULT= new Aritmeticas(a, OperadoresAritmeti
             | DECIMAL:a     {: RESULT= new Nativo(Double.parseDouble(a),new Tipo(TipoDato.DECIMAL),aleft,aright); :}
             | CADENA:a       {: RESULT= new Nativo(a,new Tipo(TipoDato.CADENA),aleft,aright); :}
             | CHAR:a       {:   RESULT = new Nativo(a, new Tipo(TipoDato.CARACTER), aleft, aright );    :} 
+            |ID:a           {:RESULT= new AccesoVar(a, aleft, aright);:}        
 ;
 
 

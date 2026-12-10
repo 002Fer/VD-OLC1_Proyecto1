@@ -17,11 +17,13 @@ public class Arbol {
     private String consola;
     private TablaSimbolo tablaGlobal;
     private LinkedList<Errores> errores;
+    //tablaFunciones
     
     public Arbol(LinkedList<Instruccion> instrucciones) {
         this.instrucciones = instrucciones;
         this.tablaGlobal = new TablaSimbolo();
         this.errores = new LinkedList<>();
+        this.consola="";
     }
 
     public LinkedList<Instruccion> getInstrucciones() {
@@ -54,6 +56,11 @@ public class Arbol {
 
     public void setErrores(LinkedList<Errores> errores) {
         this.errores = errores;
+    }
+    public void Print(String valor){
+        this.consola += valor + "\n";
+        //console.Writeln 
+        
     }
     
     

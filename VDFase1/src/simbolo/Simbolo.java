@@ -12,6 +12,7 @@ public class Simbolo {
     private Tipo tipo;
     private String id;
     private Object valor;
+    //mutabilidad
 
     public Simbolo(Tipo tipo, String id, Object valor) {
         this.tipo = tipo;

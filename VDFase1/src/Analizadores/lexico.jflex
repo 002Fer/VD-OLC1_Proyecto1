@@ -33,6 +33,7 @@ LLAVE2="}"
 FINCADENA = ";"
 IGUALDAD= "=="
 MAYOR_QUE= ">"
+IGUAL= "="
 
 MAS = "+"
 MENOS = "-"
@@ -48,6 +49,8 @@ CHAR = \'(\\.|[^\\'])\'
 
 // palabras reservadas
 IMPRIMIR="Console.Writeline"
+INT="int"
+STRING="string"
 
 // Definiciones de comentarios
 COMENTARIO_SIMPLE = "//"[^\n]*
@@ -59,8 +62,10 @@ COMENTARIO_MULTILINEA = "/*"([^*]|\*+[^*/])*"*"+"/"
 
 <YYINITIAL> {COMENTARIO_SIMPLE} {} // Ignorar comentarios de una línea
 <YYINITIAL> {COMENTARIO_MULTILINEA} {} // Ignorar comentarios multilínea
-
+//palabras reservadas
 <YYINITIAL> {IMPRIMIR} {return new Symbol(sym.IMPRIMIR, yyline, yycolumn,yytext());}
+<YYINITIAL> {INT} {return new Symbol(sym.INT, yyline, yycolumn,yytext());}
+<YYINITIAL> {STRING} {return new Symbol(sym.STRING, yyline, yycolumn,yytext());}
 
 //Expresiones regulares
 <YYINITIAL> {ID} {return new Symbol(sym.ID, yyline, yycolumn,yytext());}
@@ -91,7 +96,7 @@ COMENTARIO_MULTILINEA = "/*"([^*]|\*+[^*/])*"*"+"/"
 
 <YYINITIAL> {IGUALDAD}      {return new Symbol(sym.IGUALDAD, yyline, yycolumn,yytext());}
 <YYINITIAL> {MAYOR_QUE}   {return new Symbol(sym.MAYOR_QUE, yyline, yycolumn,yytext());}
-
+<YYINITIAL> {IGUAL}   {return new Symbol(sym.IGUAL, yyline, yycolumn,yytext());}
 <YYINITIAL> {BLANCOS}   {}
 <YYINITIAL> . {
                System.out.println("El caracter "+

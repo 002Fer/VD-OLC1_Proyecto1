@@ -12,6 +12,7 @@ import java.util.HashMap;
  */
 public class TablaSimbolo {
     private HashMap<String, Object> tablaActual;
+    private TablaSimbolo tablaAnterior;
     private String nombreDato;
     
     public TablaSimbolo() {
@@ -20,6 +21,14 @@ public class TablaSimbolo {
     }
         public HashMap<String, Object> getTablaActual() {
         return tablaActual;
+    }
+
+    public TablaSimbolo getTablaAnterior() {
+        return tablaAnterior;
+    }
+
+    public void setTablaAnterior(TablaSimbolo tablaAnterior) {
+        this.tablaAnterior = tablaAnterior;
     }
 
     public void setTablaActual(HashMap<String, Object> tablaActual) {
@@ -34,4 +43,29 @@ public class TablaSimbolo {
         this.nombreDato = nombreDato;
     }
     
+    public boolean setVariable(Simbolo simbolo){
+        Simbolo busqueda =(Simbolo)this.tablaActual.get(simbolo.getId().toLowerCase());
+        if(busqueda== null){
+            this.tablaActual.put(simbolo.getId().toLowerCase(),simbolo);
+            return true;
+        }
+        return false;
+        
+        
+    }
+    
+    public Simbolo getVariable(String id){
+     for(TablaSimbolo i= this; i!=null;i=i.getTablaAnterior()){
+            Simbolo busqueda = (Simbolo) i.getTablaActual().get(id.toLowerCase());
+        if (busqueda != null) {
+            return busqueda;
+        }
+        }
+        
+        return null;   
+    }
+    
 }
+
+//int val1=10;
+//COnsole.Writeline(val1);

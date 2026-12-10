@@ -7,6 +7,7 @@ package vdfase1;
 import Analizadores.parser;
 import Analizadores.scanner;
 import abstracto.Instruccion;
+import excepciones.Errores;
 import java.io.BufferedReader;
 import java.io.StringReader;
 import java.util.LinkedList;
@@ -25,7 +26,10 @@ public class VDFase1 {
         
         try {
             String texto = """
-                           Console.Writeline(-(-5));
+                           int var1=8 ;
+                           Console.Writeline(var1);
+                           var1=15;
+                           Console.Writeline(var1);
                             
                            
                           
@@ -36,8 +40,11 @@ public class VDFase1 {
             var tabla = new TablaSimbolo();
             for (var instruccion : ast.getInstrucciones()) {
                 var res = instruccion.interpretar(ast, tabla);
-                System.out.println(res);
+                if(res instanceof Errores){
+                    System.out.println(res);
+                }
             }
+            System.out.print(ast.getConsola());
         }catch(Exception ex){
             System.out.println("Algo salio mal");
             ex.printStackTrace();
