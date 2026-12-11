@@ -26,13 +26,35 @@ public class VDFase1 {
         
         try {
             String texto = """
-                           int var1=8 ;
-                           Console.Writeline(var1);
+                           int var1=8;
                            var1=15;
-                           Console.Writeline(var1);
-                            
+                           int VAR2=10;
+                           if (var1 > VAR2) {
+                            Console.Writeline("var1 es mayor");
+                           }
+                           if (VAR2 > var1) {
+                               Console.Writeline("no entra");
+                               
+                           } else {
+                                Console.Writeline("entro al else");
                            
-                          
+                                int var5=25;
+                                int var6=75;
+                                int total= var5+var6;
+                                if(var6>var5){
+                           Console.Writeline("");
+                                Console.Writeline("nota exelente, si entra anidado aca");
+                                Console.Writeline(total);
+                           
+                                }
+                           
+                            }
+                           if (VAR2 > var1) {
+                            Console.Writeline("tampoco entra");
+                           }
+                            Console.Writeline("esto es un error");
+                            Console.Writeline("");
+                            Console.Writeline(var1);
                            """;
             parser p = new parser(new scanner(new BufferedReader(new StringReader(texto))));
             var resultado = p.parse();

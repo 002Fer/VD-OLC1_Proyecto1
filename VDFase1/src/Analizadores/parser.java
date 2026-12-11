@@ -21,6 +21,7 @@ import expresiones.AccesoVar;
 import instrucciones.Asignacion;
 import instrucciones.Declaracion;
 import instrucciones.Imprimir;
+import instrucciones.If;
 import java_cup.runtime.XMLElement;
 
 /** CUP v0.11b 20160615 (GIT 4ac7450) generated parser.
@@ -46,14 +47,15 @@ public class parser extends java_cup.runtime.lr_parser {
   /** Production table. */
   protected static final short _production_table[][] = 
     unpackFromStrings(new String[] {
-    "\000\027\000\002\002\004\000\002\002\003\000\002\003" +
+    "\000\033\000\002\002\004\000\002\002\003\000\002\003" +
     "\004\000\002\003\003\000\002\004\004\000\002\004\004" +
-    "\000\002\004\004\000\002\006\006\000\002\007\006\000" +
-    "\002\011\003\000\002\011\003\000\002\010\005\000\002" +
-    "\005\004\000\002\005\005\000\002\005\005\000\002\005" +
-    "\005\000\002\005\005\000\002\005\005\000\002\005\003" +
-    "\000\002\005\003\000\002\005\003\000\002\005\003\000" +
-    "\002\005\003" });
+    "\000\002\004\004\000\002\004\003\000\002\004\004\000" +
+    "\002\006\006\000\002\007\006\000\002\012\003\000\002" +
+    "\012\003\000\002\010\005\000\002\011\011\000\002\011" +
+    "\015\000\002\005\004\000\002\005\005\000\002\005\005" +
+    "\000\002\005\005\000\002\005\005\000\002\005\005\000" +
+    "\002\005\003\000\002\005\003\000\002\005\003\000\002" +
+    "\005\003\000\002\005\003" });
 
   /** Access to production table. */
   public short[][] production_table() {return _production_table;}
@@ -61,50 +63,69 @@ public class parser extends java_cup.runtime.lr_parser {
   /** Parse-action table. */
   protected static final short[][] _action_table = 
     unpackFromStrings(new String[] {
-    "\000\053\000\012\007\013\011\011\012\005\025\015\001" +
-    "\002\000\014\002\ufffe\007\ufffe\011\ufffe\012\ufffe\025\ufffe" +
-    "\001\002\000\004\007\ufff8\001\002\000\004\021\055\001" +
-    "\002\000\004\002\054\001\002\000\004\021\053\001\002" +
-    "\000\004\007\ufff7\001\002\000\004\021\052\001\002\000" +
-    "\004\024\050\001\002\000\014\002\000\007\013\011\011" +
-    "\012\005\025\015\001\002\000\004\015\044\001\002\000" +
-    "\004\007\017\001\002\000\004\024\020\001\002\000\020" +
-    "\004\030\005\026\006\025\007\021\010\024\014\022\015" +
-    "\027\001\002\000\016\013\uffeb\014\uffeb\016\uffeb\021\uffeb" +
-    "\022\uffeb\023\uffeb\001\002\000\020\004\030\005\026\006" +
-    "\025\007\021\010\024\014\022\015\027\001\002\000\014" +
-    "\013\032\014\034\021\ufff9\022\033\023\035\001\002\000" +
-    "\016\013\uffec\014\uffec\016\uffec\021\uffec\022\uffec\023\uffec" +
-    "\001\002\000\016\013\uffee\014\uffee\016\uffee\021\uffee\022" +
-    "\uffee\023\uffee\001\002\000\016\013\uffef\014\uffef\016\uffef" +
-    "\021\uffef\022\uffef\023\uffef\001\002\000\020\004\030\005" +
-    "\026\006\025\007\021\010\024\014\022\015\027\001\002" +
-    "\000\016\013\uffed\014\uffed\016\uffed\021\uffed\022\uffed\023" +
-    "\uffed\001\002\000\014\013\032\014\034\016\036\022\033" +
-    "\023\035\001\002\000\020\004\030\005\026\006\025\007" +
-    "\021\010\024\014\022\015\027\001\002\000\020\004\030" +
-    "\005\026\006\025\007\021\010\024\014\022\015\027\001" +
-    "\002\000\020\004\030\005\026\006\025\007\021\010\024" +
-    "\014\022\015\027\001\002\000\020\004\030\005\026\006" +
-    "\025\007\021\010\024\014\022\015\027\001\002\000\016" +
-    "\013\ufff0\014\ufff0\016\ufff0\021\ufff0\022\ufff0\023\ufff0\001" +
-    "\002\000\016\013\032\014\034\016\ufff2\021\ufff2\022\ufff2" +
-    "\023\ufff2\001\002\000\016\013\ufff3\014\ufff3\016\ufff3\021" +
-    "\ufff3\022\ufff3\023\ufff3\001\002\000\016\013\032\014\034" +
-    "\016\ufff1\021\ufff1\022\ufff1\023\ufff1\001\002\000\016\013" +
-    "\ufff4\014\ufff4\016\ufff4\021\ufff4\022\ufff4\023\ufff4\001\002" +
-    "\000\016\013\ufff5\014\ufff5\016\ufff5\021\ufff5\022\ufff5\023" +
-    "\ufff5\001\002\000\020\004\030\005\026\006\025\007\021" +
-    "\010\024\014\022\015\027\001\002\000\014\013\032\014" +
-    "\034\016\046\022\033\023\035\001\002\000\004\021\ufffa" +
-    "\001\002\000\014\002\uffff\007\uffff\011\uffff\012\uffff\025" +
-    "\uffff\001\002\000\020\004\030\005\026\006\025\007\021" +
-    "\010\024\014\022\015\027\001\002\000\014\013\032\014" +
-    "\034\021\ufff6\022\033\023\035\001\002\000\014\002\ufffb" +
-    "\007\ufffb\011\ufffb\012\ufffb\025\ufffb\001\002\000\014\002" +
-    "\ufffc\007\ufffc\011\ufffc\012\ufffc\025\ufffc\001\002\000\004" +
-    "\002\001\001\002\000\014\002\ufffd\007\ufffd\011\ufffd\012" +
-    "\ufffd\025\ufffd\001\002" });
+    "\000\071\000\016\003\016\007\015\011\012\012\005\025" +
+    "\020\026\013\001\002\000\022\002\ufffe\003\ufffe\007\ufffe" +
+    "\011\ufffe\012\ufffe\020\ufffe\025\ufffe\026\ufffe\001\002\000" +
+    "\004\007\ufff6\001\002\000\004\021\073\001\002\000\022" +
+    "\002\ufffa\003\ufffa\007\ufffa\011\ufffa\012\ufffa\020\ufffa\025" +
+    "\ufffa\026\ufffa\001\002\000\004\002\072\001\002\000\004" +
+    "\021\071\001\002\000\004\007\ufff5\001\002\000\004\015" +
+    "\057\001\002\000\004\021\056\001\002\000\004\024\054" +
+    "\001\002\000\004\021\053\001\002\000\020\002\000\003" +
+    "\016\007\015\011\012\012\005\025\020\026\013\001\002" +
+    "\000\004\015\047\001\002\000\004\007\022\001\002\000" +
+    "\004\024\023\001\002\000\020\004\032\005\033\006\027" +
+    "\007\024\010\030\014\025\015\031\001\002\000\016\013" +
+    "\uffe7\014\uffe7\016\uffe7\021\uffe7\022\uffe7\023\uffe7\001\002" +
+    "\000\020\004\032\005\033\006\027\007\024\010\030\014" +
+    "\025\015\031\001\002\000\014\013\035\014\037\021\ufff7" +
+    "\022\036\023\040\001\002\000\016\013\uffea\014\uffea\016" +
+    "\uffea\021\uffea\022\uffea\023\uffea\001\002\000\016\013\uffe8" +
+    "\014\uffe8\016\uffe8\021\uffe8\022\uffe8\023\uffe8\001\002\000" +
+    "\020\004\032\005\033\006\027\007\024\010\030\014\025" +
+    "\015\031\001\002\000\016\013\uffe9\014\uffe9\016\uffe9\021" +
+    "\uffe9\022\uffe9\023\uffe9\001\002\000\016\013\uffeb\014\uffeb" +
+    "\016\uffeb\021\uffeb\022\uffeb\023\uffeb\001\002\000\014\013" +
+    "\035\014\037\016\041\022\036\023\040\001\002\000\020" +
+    "\004\032\005\033\006\027\007\024\010\030\014\025\015" +
+    "\031\001\002\000\020\004\032\005\033\006\027\007\024" +
+    "\010\030\014\025\015\031\001\002\000\020\004\032\005" +
+    "\033\006\027\007\024\010\030\014\025\015\031\001\002" +
+    "\000\020\004\032\005\033\006\027\007\024\010\030\014" +
+    "\025\015\031\001\002\000\016\013\uffec\014\uffec\016\uffec" +
+    "\021\uffec\022\uffec\023\uffec\001\002\000\016\013\035\014" +
+    "\037\016\uffee\021\uffee\022\uffee\023\uffee\001\002\000\016" +
+    "\013\uffef\014\uffef\016\uffef\021\uffef\022\uffef\023\uffef\001" +
+    "\002\000\016\013\035\014\037\016\uffed\021\uffed\022\uffed" +
+    "\023\uffed\001\002\000\016\013\ufff0\014\ufff0\016\ufff0\021" +
+    "\ufff0\022\ufff0\023\ufff0\001\002\000\016\013\ufff1\014\ufff1" +
+    "\016\ufff1\021\ufff1\022\ufff1\023\ufff1\001\002\000\020\004" +
+    "\032\005\033\006\027\007\024\010\030\014\025\015\031" +
+    "\001\002\000\014\013\035\014\037\016\051\022\036\023" +
+    "\040\001\002\000\004\021\ufff8\001\002\000\022\002\uffff" +
+    "\003\uffff\007\uffff\011\uffff\012\uffff\020\uffff\025\uffff\026" +
+    "\uffff\001\002\000\022\002\ufff9\003\ufff9\007\ufff9\011\ufff9" +
+    "\012\ufff9\020\ufff9\025\ufff9\026\ufff9\001\002\000\020\004" +
+    "\032\005\033\006\027\007\024\010\030\014\025\015\031" +
+    "\001\002\000\014\013\035\014\037\021\ufff4\022\036\023" +
+    "\040\001\002\000\022\002\ufffb\003\ufffb\007\ufffb\011\ufffb" +
+    "\012\ufffb\020\ufffb\025\ufffb\026\ufffb\001\002\000\020\004" +
+    "\032\005\033\006\027\007\024\010\030\014\025\015\031" +
+    "\001\002\000\014\013\035\014\037\016\061\022\036\023" +
+    "\040\001\002\000\004\017\062\001\002\000\016\003\016" +
+    "\007\015\011\012\012\005\025\020\026\013\001\002\000" +
+    "\020\003\016\007\015\011\012\012\005\020\064\025\020" +
+    "\026\013\001\002\000\024\002\ufff3\003\ufff3\007\ufff3\011" +
+    "\ufff3\012\ufff3\020\ufff3\025\ufff3\026\ufff3\027\065\001\002" +
+    "\000\004\017\066\001\002\000\016\003\016\007\015\011" +
+    "\012\012\005\025\020\026\013\001\002\000\020\003\016" +
+    "\007\015\011\012\012\005\020\070\025\020\026\013\001" +
+    "\002\000\022\002\ufff2\003\ufff2\007\ufff2\011\ufff2\012\ufff2" +
+    "\020\ufff2\025\ufff2\026\ufff2\001\002\000\022\002\ufffc\003" +
+    "\ufffc\007\ufffc\011\ufffc\012\ufffc\020\ufffc\025\ufffc\026\ufffc" +
+    "\001\002\000\004\002\001\001\002\000\022\002\ufffd\003" +
+    "\ufffd\007\ufffd\011\ufffd\012\ufffd\020\ufffd\025\ufffd\026\ufffd" +
+    "\001\002" });
 
   /** Access to parse-action table. */
   public short[][] action_table() {return _action_table;}
@@ -112,23 +133,32 @@ public class parser extends java_cup.runtime.lr_parser {
   /** <code>reduce_goto</code> table. */
   protected static final short[][] _reduce_table = 
     unpackFromStrings(new String[] {
-    "\000\053\000\020\002\006\003\013\004\003\006\005\007" +
-    "\007\010\011\011\015\001\001\000\002\001\001\000\002" +
-    "\001\001\000\002\001\001\000\002\001\001\000\002\001" +
-    "\001\000\002\001\001\000\002\001\001\000\002\001\001" +
-    "\000\014\004\046\006\005\007\007\010\011\011\015\001" +
-    "\001\000\002\001\001\000\002\001\001\000\002\001\001" +
-    "\000\004\005\022\001\001\000\002\001\001\000\004\005" +
-    "\042\001\001\000\002\001\001\000\002\001\001\000\002" +
-    "\001\001\000\002\001\001\000\004\005\030\001\001\000" +
-    "\002\001\001\000\002\001\001\000\004\005\041\001\001" +
-    "\000\004\005\040\001\001\000\004\005\037\001\001\000" +
-    "\004\005\036\001\001\000\002\001\001\000\002\001\001" +
+    "\000\071\000\022\002\007\003\016\004\003\006\005\007" +
+    "\010\010\013\011\006\012\020\001\001\000\002\001\001" +
     "\000\002\001\001\000\002\001\001\000\002\001\001\000" +
-    "\002\001\001\000\004\005\044\001\001\000\002\001\001" +
-    "\000\002\001\001\000\002\001\001\000\004\005\050\001" +
-    "\001\000\002\001\001\000\002\001\001\000\002\001\001" +
-    "\000\002\001\001\000\002\001\001" });
+    "\002\001\001\000\002\001\001\000\002\001\001\000\002" +
+    "\001\001\000\002\001\001\000\002\001\001\000\002\001" +
+    "\001\000\016\004\051\006\005\007\010\010\013\011\006" +
+    "\012\020\001\001\000\002\001\001\000\002\001\001\000" +
+    "\002\001\001\000\004\005\025\001\001\000\002\001\001" +
+    "\000\004\005\045\001\001\000\002\001\001\000\002\001" +
+    "\001\000\002\001\001\000\004\005\033\001\001\000\002" +
+    "\001\001\000\002\001\001\000\002\001\001\000\004\005" +
+    "\044\001\001\000\004\005\043\001\001\000\004\005\042" +
+    "\001\001\000\004\005\041\001\001\000\002\001\001\000" +
+    "\002\001\001\000\002\001\001\000\002\001\001\000\002" +
+    "\001\001\000\002\001\001\000\004\005\047\001\001\000" +
+    "\002\001\001\000\002\001\001\000\002\001\001\000\002" +
+    "\001\001\000\004\005\054\001\001\000\002\001\001\000" +
+    "\002\001\001\000\004\005\057\001\001\000\002\001\001" +
+    "\000\002\001\001\000\020\003\062\004\003\006\005\007" +
+    "\010\010\013\011\006\012\020\001\001\000\016\004\051" +
+    "\006\005\007\010\010\013\011\006\012\020\001\001\000" +
+    "\002\001\001\000\002\001\001\000\020\003\066\004\003" +
+    "\006\005\007\010\010\013\011\006\012\020\001\001\000" +
+    "\016\004\051\006\005\007\010\010\013\011\006\012\020" +
+    "\001\001\000\002\001\001\000\002\001\001\000\002\001" +
+    "\001\000\002\001\001" });
 
   /** Access to <code>reduce_goto</code> table. */
   public short[][] reduce_table() {return _reduce_table;}
@@ -244,7 +274,7 @@ class CUP$parser$actions {
 		int bleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;
 		int bright = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).right;
 		Instruccion b = (Instruccion)((java_cup.runtime.Symbol) CUP$parser$stack.peek()).value;
-		 RESULT = a; RESULT.add(b); 
+		 RESULT = a; if(b!=null) RESULT.add(b); 
               CUP$parser$result = parser.getSymbolFactory().newSymbol("INSTRUCCIONES",1, ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-1)), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
             }
           return CUP$parser$result;
@@ -256,7 +286,7 @@ class CUP$parser$actions {
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;
 		int aright = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).right;
 		Instruccion a = (Instruccion)((java_cup.runtime.Symbol) CUP$parser$stack.peek()).value;
-		 RESULT = new LinkedList<>(); RESULT.add(a); 
+		 RESULT = new LinkedList<>(); if(a!=null) RESULT.add(a); 
               CUP$parser$result = parser.getSymbolFactory().newSymbol("INSTRUCCIONES",1, ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
             }
           return CUP$parser$result;
@@ -298,7 +328,28 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 7: // INS_IMPRIMIR ::= IMPRIMIR PAR1 EXPRESION PAR2 
+          case 7: // INSTRUCCION ::= INS_IF 
+            {
+              Instruccion RESULT =null;
+		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;
+		int aright = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).right;
+		Instruccion a = (Instruccion)((java_cup.runtime.Symbol) CUP$parser$stack.peek()).value;
+		  RESULT=a;   
+              CUP$parser$result = parser.getSymbolFactory().newSymbol("INSTRUCCION",2, ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
+            }
+          return CUP$parser$result;
+
+          /*. . . . . . . . . . . . . . . . . . . .*/
+          case 8: // INSTRUCCION ::= error FINCADENA 
+            {
+              Instruccion RESULT =null;
+
+              CUP$parser$result = parser.getSymbolFactory().newSymbol("INSTRUCCION",2, ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-1)), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
+            }
+          return CUP$parser$result;
+
+          /*. . . . . . . . . . . . . . . . . . . .*/
+          case 9: // INS_IMPRIMIR ::= IMPRIMIR PAR1 EXPRESION PAR2 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-1)).left;
@@ -310,7 +361,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 8: // DECLARACION_VAR ::= TIPOS ID IGUAL EXPRESION 
+          case 10: // DECLARACION_VAR ::= TIPOS ID IGUAL EXPRESION 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-3)).left;
@@ -328,25 +379,25 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 9: // TIPOS ::= INT 
+          case 11: // TIPOS ::= INT 
             {
               Tipo RESULT =null;
 		 RESULT= new Tipo(TipoDato.ENTERO); 
-              CUP$parser$result = parser.getSymbolFactory().newSymbol("TIPOS",7, ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
+              CUP$parser$result = parser.getSymbolFactory().newSymbol("TIPOS",8, ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
             }
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 10: // TIPOS ::= STRING 
+          case 12: // TIPOS ::= STRING 
             {
               Tipo RESULT =null;
 		 RESULT= new Tipo(TipoDato.CADENA); 
-              CUP$parser$result = parser.getSymbolFactory().newSymbol("TIPOS",7, ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
+              CUP$parser$result = parser.getSymbolFactory().newSymbol("TIPOS",8, ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
             }
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 11: // ASIGNACION_VAR ::= ID IGUAL EXPRESION 
+          case 13: // ASIGNACION_VAR ::= ID IGUAL EXPRESION 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-2)).left;
@@ -361,7 +412,40 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 12: // EXPRESION ::= MENOS EXPRESION 
+          case 14: // INS_IF ::= IF PAR1 EXPRESION PAR2 LLAVE1 INSTRUCCIONES LLAVE2 
+            {
+              Instruccion RESULT =null;
+		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-4)).left;
+		int aright = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-4)).right;
+		Instruccion a = (Instruccion)((java_cup.runtime.Symbol) CUP$parser$stack.elementAt(CUP$parser$top-4)).value;
+		int bleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-1)).left;
+		int bright = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-1)).right;
+		LinkedList<Instruccion> b = (LinkedList<Instruccion>)((java_cup.runtime.Symbol) CUP$parser$stack.elementAt(CUP$parser$top-1)).value;
+		 RESULT =new If(a,b, aleft, aright); 
+              CUP$parser$result = parser.getSymbolFactory().newSymbol("INS_IF",7, ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-6)), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
+            }
+          return CUP$parser$result;
+
+          /*. . . . . . . . . . . . . . . . . . . .*/
+          case 15: // INS_IF ::= IF PAR1 EXPRESION PAR2 LLAVE1 INSTRUCCIONES LLAVE2 ELSE LLAVE1 INSTRUCCIONES LLAVE2 
+            {
+              Instruccion RESULT =null;
+		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-8)).left;
+		int aright = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-8)).right;
+		Instruccion a = (Instruccion)((java_cup.runtime.Symbol) CUP$parser$stack.elementAt(CUP$parser$top-8)).value;
+		int bleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-5)).left;
+		int bright = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-5)).right;
+		LinkedList<Instruccion> b = (LinkedList<Instruccion>)((java_cup.runtime.Symbol) CUP$parser$stack.elementAt(CUP$parser$top-5)).value;
+		int cleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-1)).left;
+		int cright = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-1)).right;
+		LinkedList<Instruccion> c = (LinkedList<Instruccion>)((java_cup.runtime.Symbol) CUP$parser$stack.elementAt(CUP$parser$top-1)).value;
+		 RESULT =new If(a,b,c, aleft, aright); 
+              CUP$parser$result = parser.getSymbolFactory().newSymbol("INS_IF",7, ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-10)), ((java_cup.runtime.Symbol)CUP$parser$stack.peek()), RESULT);
+            }
+          return CUP$parser$result;
+
+          /*. . . . . . . . . . . . . . . . . . . .*/
+          case 16: // EXPRESION ::= MENOS EXPRESION 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;
@@ -373,7 +457,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 13: // EXPRESION ::= EXPRESION MAS EXPRESION 
+          case 17: // EXPRESION ::= EXPRESION MAS EXPRESION 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-2)).left;
@@ -388,7 +472,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 14: // EXPRESION ::= EXPRESION MENOS EXPRESION 
+          case 18: // EXPRESION ::= EXPRESION MENOS EXPRESION 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-2)).left;
@@ -403,7 +487,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 15: // EXPRESION ::= EXPRESION IGUALDAD EXPRESION 
+          case 19: // EXPRESION ::= EXPRESION IGUALDAD EXPRESION 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-2)).left;
@@ -418,7 +502,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 16: // EXPRESION ::= EXPRESION MAYOR_QUE EXPRESION 
+          case 20: // EXPRESION ::= EXPRESION MAYOR_QUE EXPRESION 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-2)).left;
@@ -433,7 +517,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 17: // EXPRESION ::= PAR1 EXPRESION PAR2 
+          case 21: // EXPRESION ::= PAR1 EXPRESION PAR2 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.elementAt(CUP$parser$top-1)).left;
@@ -445,7 +529,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 18: // EXPRESION ::= ENTERO 
+          case 22: // EXPRESION ::= ENTERO 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;
@@ -457,7 +541,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 19: // EXPRESION ::= DECIMAL 
+          case 23: // EXPRESION ::= DECIMAL 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;
@@ -469,7 +553,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 20: // EXPRESION ::= CADENA 
+          case 24: // EXPRESION ::= CADENA 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;
@@ -481,7 +565,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 21: // EXPRESION ::= CHAR 
+          case 25: // EXPRESION ::= CHAR 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;
@@ -493,7 +577,7 @@ class CUP$parser$actions {
           return CUP$parser$result;
 
           /*. . . . . . . . . . . . . . . . . . . .*/
-          case 22: // EXPRESION ::= ID 
+          case 26: // EXPRESION ::= ID 
             {
               Instruccion RESULT =null;
 		int aleft = ((java_cup.runtime.Symbol)CUP$parser$stack.peek()).left;

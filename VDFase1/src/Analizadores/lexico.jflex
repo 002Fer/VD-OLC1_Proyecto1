@@ -23,7 +23,7 @@ import java_cup.runtime.Symbol;
 %column
 %full
 //%debug
-%ignorecase
+
 
 // definir los simbolos del sistema
 PAR1 = "("
@@ -51,6 +51,8 @@ CHAR = \'(\\.|[^\\'])\'
 IMPRIMIR="Console.Writeline"
 INT="int"
 STRING="string"
+IF= "if"
+ELSE= "else"
 
 // Definiciones de comentarios
 COMENTARIO_SIMPLE = "//"[^\n]*
@@ -66,6 +68,10 @@ COMENTARIO_MULTILINEA = "/*"([^*]|\*+[^*/])*"*"+"/"
 <YYINITIAL> {IMPRIMIR} {return new Symbol(sym.IMPRIMIR, yyline, yycolumn,yytext());}
 <YYINITIAL> {INT} {return new Symbol(sym.INT, yyline, yycolumn,yytext());}
 <YYINITIAL> {STRING} {return new Symbol(sym.STRING, yyline, yycolumn,yytext());}
+
+<YYINITIAL> {IF} {return new Symbol(sym.IF, yyline, yycolumn,yytext());}
+<YYINITIAL> {ELSE} {return new Symbol(sym.ELSE, yyline, yycolumn,yytext());}
+
 
 //Expresiones regulares
 <YYINITIAL> {ID} {return new Symbol(sym.ID, yyline, yycolumn,yytext());}

@@ -9,6 +9,7 @@ package Analizadores;
 public class sym {
   /* terminals */
   public static final int MENOS = 10;
+  public static final int ELSE = 21;
   public static final int CADENA = 2;
   public static final int IGUAL = 18;
   public static final int INT = 8;
@@ -17,7 +18,8 @@ public class sym {
   public static final int DECIMAL = 4;
   public static final int IMPRIMIR = 19;
   public static final int MAYOR_QUE = 16;
-  public static final int UMENOS = 20;
+  public static final int UMENOS = 22;
+  public static final int IF = 20;
   public static final int ID = 5;
   public static final int IGUALDAD = 17;
   public static final int STRING = 7;
@@ -50,6 +52,8 @@ public class sym {
   "IGUALDAD",
   "IGUAL",
   "IMPRIMIR",
+  "IF",
+  "ELSE",
   "UMENOS"
   };
 }

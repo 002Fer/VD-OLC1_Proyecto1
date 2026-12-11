@@ -19,6 +19,14 @@ public class TablaSimbolo {
         this.tablaActual = new HashMap<>();
         this.nombreDato = "";
     }
+    public TablaSimbolo(TablaSimbolo tablaAnterior) {
+        this.tablaActual = new HashMap<>();
+        this.nombreDato = "";
+        this.tablaAnterior = tablaAnterior;
+    }
+    
+    
+    
         public HashMap<String, Object> getTablaActual() {
         return tablaActual;
     }
@@ -44,9 +52,9 @@ public class TablaSimbolo {
     }
     
     public boolean setVariable(Simbolo simbolo){
-        Simbolo busqueda =(Simbolo)this.tablaActual.get(simbolo.getId().toLowerCase());
+        Simbolo busqueda =(Simbolo)this.tablaActual.get(simbolo.getId());
         if(busqueda== null){
-            this.tablaActual.put(simbolo.getId().toLowerCase(),simbolo);
+            this.tablaActual.put(simbolo.getId(),simbolo);
             return true;
         }
         return false;
@@ -56,7 +64,7 @@ public class TablaSimbolo {
     
     public Simbolo getVariable(String id){
      for(TablaSimbolo i= this; i!=null;i=i.getTablaAnterior()){
-            Simbolo busqueda = (Simbolo) i.getTablaActual().get(id.toLowerCase());
+            Simbolo busqueda = (Simbolo) i.getTablaActual().get(id);
         if (busqueda != null) {
             return busqueda;
         }

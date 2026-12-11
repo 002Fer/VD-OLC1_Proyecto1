@@ -19,6 +19,9 @@ import expresiones.AccesoVar;
 import instrucciones.Asignacion;
 import instrucciones.Declaracion;
 import instrucciones.Imprimir;
+import instrucciones.If;
+
+
 // Código del parser
 parser code {:
 
@@ -43,14 +46,15 @@ action code
 terminal String CADENA, ENTERO, DECIMAL,ID,CHAR;
 terminal STRING, INT;
 terminal MAS, MENOS,PAR1, PAR2, LLAVE1, LLAVE2, FINCADENA, MAYOR_QUE, IGUALDAD, IGUAL;
-terminal IMPRIMIR;
+terminal IMPRIMIR, IF, ELSE;
 terminal UMENOS;
+
 
 // Declaración de no terminales
 nonterminal LinkedList<Instruccion> INICIO, INSTRUCCIONES;
 nonterminal Instruccion INSTRUCCION;
 nonterminal Instruccion EXPRESION;
-nonterminal Instruccion INS_IMPRIMIR,DECLARACION_VAR,ASIGNACION_VAR;
+nonterminal Instruccion INS_IMPRIMIR,DECLARACION_VAR,ASIGNACION_VAR, INS_IF;
 nonterminal Tipo TIPOS;
 
 // Precedencia y asociatividad
@@ -64,19 +68,22 @@ start with INICIO;
 INICIO ::= INSTRUCCIONES:a      {:   RESULT = a;   :}        
 ;
 
-INSTRUCCIONES ::= INSTRUCCIONES:a INSTRUCCION:b    {: RESULT = a; RESULT.add(b); :}
-                | INSTRUCCION:a                  {: RESULT = new LinkedList<>(); RESULT.add(a); :}
+INSTRUCCIONES ::= INSTRUCCIONES:a INSTRUCCION:b    {: RESULT = a; if(b!=null) RESULT.add(b); :}
+                | INSTRUCCION:a                  {: RESULT = new LinkedList<>(); if(a!=null) RESULT.add(a); :}
 ;
 INSTRUCCION ::= INS_IMPRIMIR:a FINCADENA       {:  RESULT=a;   :}
                 |DECLARACION_VAR:a FINCADENA   {:  RESULT=a;   :}
                 |ASIGNACION_VAR:a FINCADENA    {:  RESULT=a;   :}
-                //INS_IF
+                |INS_IF:a                       {:  RESULT=a;   :}
                 //INST_FOR
                 //INS_WHILE
+                |error FINCADENA
+                
 ;
 INS_IMPRIMIR::= IMPRIMIR PAR1 EXPRESION:a PAR2  {: RESULT = new Imprimir(a,aleft, aright);:}
 
 ;     
+
 
 DECLARACION_VAR::= TIPOS:a ID:b IGUAL EXPRESION:c {: RESULT=  new Declaracion(b,c,a,aleft, aright); :}
 ;
@@ -91,6 +98,12 @@ TIPOS::= INT  {: RESULT= new Tipo(TipoDato.ENTERO); :}
 
 ASIGNACION_VAR::= ID:a IGUAL EXPRESION:b {:  RESULT = new Asignacion(a,b,aleft, aright); :}
 ;
+
+
+INS_IF::= IF PAR1 EXPRESION:a PAR2 LLAVE1 INSTRUCCIONES:b LLAVE2 {: RESULT =new If(a,b, aleft, aright); :}
+        |IF PAR1 EXPRESION:a PAR2 LLAVE1 INSTRUCCIONES:b LLAVE2 ELSE LLAVE1 INSTRUCCIONES:c LLAVE2 {: RESULT =new If(a,b,c, aleft, aright); :}
+;
+
 
 EXPRESION ::= MENOS EXPRESION:a {: RESULT= new Aritmeticas(a, OperadoresAritmeticos.NEGACION, aleft, aright); :} %prec UMENOS
             |EXPRESION:a MAS EXPRESION:b {: RESULT= new Aritmeticas(a,b,OperadoresAritmeticos.SUMA, aleft, aright); :}
