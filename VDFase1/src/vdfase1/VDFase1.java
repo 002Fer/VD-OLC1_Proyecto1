@@ -24,6 +24,10 @@ public class VDFase1 {
      */
     public static void main(String[] args) {
         
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            new Interfaz.Interfaz().setVisible(true);
+        });
+        /*
         try {
             String texto = """
                            int var1=8;
@@ -70,7 +74,7 @@ public class VDFase1 {
         }catch(Exception ex){
             System.out.println("Algo salio mal");
             ex.printStackTrace();
-        }       
+        }   */    
     }
     
 }
