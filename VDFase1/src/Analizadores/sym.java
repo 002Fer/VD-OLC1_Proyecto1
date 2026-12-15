@@ -13,17 +13,19 @@ public class sym {
   public static final int CADENA = 2;
   public static final int IGUAL = 18;
   public static final int INT = 8;
+  public static final int WHILE = 22;
   public static final int CHAR = 6;
   public static final int FINCADENA = 15;
   public static final int DECIMAL = 4;
   public static final int IMPRIMIR = 19;
   public static final int MAYOR_QUE = 16;
-  public static final int UMENOS = 22;
+  public static final int UMENOS = 24;
   public static final int IF = 20;
   public static final int ID = 5;
   public static final int IGUALDAD = 17;
   public static final int STRING = 7;
   public static final int EOF = 0;
+  public static final int BREAK = 23;
   public static final int error = 1;
   public static final int PAR2 = 12;
   public static final int LLAVE2 = 14;
@@ -54,6 +56,8 @@ public class sym {
   "IMPRIMIR",
   "IF",
   "ELSE",
+  "WHILE",
+  "BREAK",
   "UMENOS"
   };
 }

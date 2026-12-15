@@ -39,8 +39,8 @@ public class scanner implements java_cup.runtime.Scanner {
     14, 14, 14, 14, 14, 14, 14, 14, 14, 14,  0, 15,  0, 16, 17,  0, 
      0, 18, 18, 19, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 
     18, 18, 18, 18, 18, 18, 18, 20, 18, 18, 18, 21, 22, 21, 21, 18, 
-    21, 18, 18, 18, 18, 23, 24, 25, 18, 26, 18, 18, 27, 18, 28, 29, 
-    18, 18, 30, 31, 32, 18, 18, 18, 18, 18, 18, 33,  0, 34,  0,  0, 
+    21, 23, 24, 18, 18, 25, 26, 27, 28, 29, 18, 30, 31, 18, 32, 33, 
+    18, 18, 34, 35, 36, 18, 18, 37, 18, 18, 18, 38,  0, 39,  0,  0, 
      0,  0,  0,  0,  0,  3,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 
      0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 
      0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 
@@ -58,13 +58,14 @@ public class scanner implements java_cup.runtime.Scanner {
 
   private static final String ZZ_ACTION_PACKED_0 =
     "\1\0\1\1\1\2\2\1\1\3\1\4\1\5\1\6"+
-    "\1\1\1\7\1\10\1\11\1\12\5\13\1\14\1\15"+
-    "\1\0\1\16\3\0\1\2\1\0\1\17\2\13\1\20"+
-    "\2\13\1\21\1\0\1\22\2\13\1\23\1\13\1\2"+
-    "\1\13\1\24\4\13\1\25\1\13\11\0\1\26";
+    "\1\1\1\7\1\10\1\11\1\12\7\13\1\14\1\15"+
+    "\1\0\1\16\3\0\1\2\1\0\1\17\3\13\1\20"+
+    "\3\13\1\21\1\0\1\22\3\13\1\23\2\13\1\2"+
+    "\2\13\1\24\3\13\1\25\1\13\1\26\1\13\1\27"+
+    "\1\13\11\0\1\30";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[60];
+    int [] result = new int[70];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -89,17 +90,18 @@ public class scanner implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ROWMAP = zzUnpackRowMap();
 
   private static final String ZZ_ROWMAP_PACKED_0 =
-    "\0\0\0\43\0\106\0\151\0\214\0\43\0\43\0\43"+
-    "\0\43\0\257\0\322\0\43\0\365\0\43\0\u0118\0\u013b"+
-    "\0\u015e\0\u0181\0\u01a4\0\43\0\43\0\151\0\43\0\u01c7"+
-    "\0\u01ea\0\u020d\0\u0230\0\u0253\0\43\0\u0276\0\u0299\0\u0118"+
-    "\0\u02bc\0\u02df\0\43\0\u0302\0\u0253\0\u0325\0\u0348\0\u0118"+
-    "\0\u036b\0\43\0\u038e\0\u0118\0\u03b1\0\u03d4\0\u03f7\0\u041a"+
-    "\0\u0118\0\u043d\0\u0460\0\u0483\0\u04a6\0\u04c9\0\u04ec\0\u050f"+
-    "\0\u0532\0\u0555\0\u0578\0\43";
+    "\0\0\0\50\0\120\0\170\0\240\0\50\0\50\0\50"+
+    "\0\50\0\310\0\360\0\50\0\u0118\0\50\0\u0140\0\u0168"+
+    "\0\u0190\0\u01b8\0\u01e0\0\u0208\0\u0230\0\50\0\50\0\170"+
+    "\0\50\0\u0258\0\u0280\0\u02a8\0\u02d0\0\u02f8\0\50\0\u0320"+
+    "\0\u0348\0\u0370\0\u0140\0\u0398\0\u03c0\0\u03e8\0\50\0\u0410"+
+    "\0\u02f8\0\u0438\0\u0460\0\u0488\0\u0140\0\u04b0\0\u04d8\0\50"+
+    "\0\u0500\0\u0528\0\u0140\0\u0550\0\u0578\0\u05a0\0\u0140\0\u05c8"+
+    "\0\u0140\0\u05f0\0\u0140\0\u0618\0\u0640\0\u0668\0\u0690\0\u06b8"+
+    "\0\u06e0\0\u0708\0\u0730\0\u0758\0\u0780\0\50";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[60];
+    int [] result = new int[70];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -124,36 +126,45 @@ public class scanner implements java_cup.runtime.Scanner {
   private static final String ZZ_TRANS_PACKED_0 =
     "\1\2\2\3\1\0\1\3\1\4\1\5\1\6\1\7"+
     "\1\2\1\10\1\11\1\2\1\12\1\13\1\14\1\15"+
-    "\1\16\1\17\1\20\3\17\1\21\2\17\1\22\4\17"+
-    "\1\23\1\17\1\24\1\25\44\0\2\3\1\0\1\3"+
-    "\36\0\5\26\1\27\35\26\6\30\1\0\17\30\1\31"+
-    "\14\30\11\0\1\32\3\0\1\33\41\0\1\34\1\0"+
-    "\1\13\44\0\1\35\40\0\1\17\3\0\3\17\2\0"+
-    "\12\17\20\0\1\17\3\0\3\17\2\0\6\17\1\36"+
-    "\3\17\20\0\1\17\3\0\3\17\2\0\4\17\1\37"+
-    "\5\17\20\0\1\17\3\0\3\17\2\0\1\17\1\40"+
-    "\3\17\1\41\4\17\20\0\1\17\3\0\3\17\2\0"+
-    "\11\17\1\42\10\0\1\43\34\0\2\30\3\0\36\30"+
-    "\11\32\1\44\31\32\2\33\1\0\40\33\16\0\1\45"+
-    "\42\0\1\17\3\0\3\17\2\0\5\17\1\46\4\17"+
-    "\20\0\1\17\3\0\3\17\2\0\10\17\1\47\1\17"+
-    "\20\0\1\17\3\0\3\17\2\0\11\17\1\50\20\0"+
-    "\1\17\3\0\3\17\2\0\7\17\1\51\2\17\2\0"+
-    "\11\32\1\44\3\32\1\52\25\32\16\0\1\17\3\0"+
-    "\3\17\2\0\10\17\1\53\1\17\20\0\1\17\3\0"+
-    "\3\17\2\0\1\54\11\17\20\0\1\17\3\0\3\17"+
-    "\2\0\3\17\1\55\6\17\20\0\1\17\3\0\3\17"+
-    "\2\0\6\17\1\56\3\17\20\0\1\17\3\0\3\17"+
-    "\2\0\5\17\1\57\4\17\20\0\1\17\3\0\3\17"+
-    "\2\0\4\17\1\60\5\17\20\0\1\17\3\0\3\17"+
-    "\2\0\2\17\1\61\7\17\20\0\1\17\3\0\3\17"+
-    "\2\0\1\62\11\17\16\0\1\63\1\0\1\17\3\0"+
-    "\3\17\2\0\12\17\26\0\1\64\54\0\1\65\36\0"+
-    "\1\66\50\0\1\67\31\0\1\70\46\0\1\71\41\0"+
-    "\1\72\44\0\1\73\35\0\1\74\13\0";
+    "\1\16\1\17\1\20\4\17\1\21\1\22\3\17\1\23"+
+    "\5\17\1\24\1\17\1\25\1\26\1\27\51\0\2\3"+
+    "\1\0\1\3\43\0\5\30\1\31\42\30\6\32\1\0"+
+    "\17\32\1\33\21\32\11\0\1\34\3\0\1\35\46\0"+
+    "\1\36\1\0\1\13\51\0\1\37\45\0\1\17\3\0"+
+    "\3\17\2\0\17\17\20\0\1\17\3\0\3\17\2\0"+
+    "\12\17\1\40\4\17\20\0\1\17\3\0\3\17\2\0"+
+    "\13\17\1\41\3\17\20\0\1\17\3\0\3\17\2\0"+
+    "\10\17\1\42\6\17\20\0\1\17\3\0\3\17\2\0"+
+    "\3\17\1\43\5\17\1\44\5\17\20\0\1\17\3\0"+
+    "\3\17\2\0\15\17\1\45\1\17\20\0\1\17\3\0"+
+    "\3\17\2\0\5\17\1\46\11\17\10\0\1\47\41\0"+
+    "\2\32\3\0\43\32\11\34\1\50\36\34\2\35\1\0"+
+    "\45\35\16\0\1\51\47\0\1\17\3\0\3\17\2\0"+
+    "\11\17\1\52\5\17\20\0\1\17\3\0\3\17\2\0"+
+    "\2\17\1\53\14\17\20\0\1\17\3\0\3\17\2\0"+
+    "\14\17\1\54\2\17\20\0\1\17\3\0\3\17\2\0"+
+    "\15\17\1\55\1\17\20\0\1\17\3\0\3\17\2\0"+
+    "\13\17\1\56\3\17\20\0\1\17\3\0\3\17\2\0"+
+    "\6\17\1\57\10\17\2\0\11\34\1\50\3\34\1\60"+
+    "\32\34\16\0\1\17\3\0\3\17\2\0\14\17\1\61"+
+    "\2\17\20\0\1\17\3\0\3\17\2\0\1\62\16\17"+
+    "\20\0\1\17\3\0\3\17\2\0\2\17\1\63\14\17"+
+    "\20\0\1\17\3\0\3\17\2\0\6\17\1\64\10\17"+
+    "\20\0\1\17\3\0\3\17\2\0\10\17\1\65\6\17"+
+    "\20\0\1\17\3\0\3\17\2\0\12\17\1\66\4\17"+
+    "\20\0\1\17\3\0\3\17\2\0\7\17\1\67\7\17"+
+    "\20\0\1\17\3\0\3\17\2\0\11\17\1\70\5\17"+
+    "\20\0\1\17\3\0\3\17\2\0\2\17\1\71\14\17"+
+    "\20\0\1\17\3\0\3\17\2\0\10\17\1\72\6\17"+
+    "\20\0\1\17\3\0\3\17\2\0\4\17\1\73\12\17"+
+    "\20\0\1\17\3\0\3\17\2\0\2\17\1\74\14\17"+
+    "\16\0\1\75\1\0\1\17\3\0\3\17\2\0\17\17"+
+    "\26\0\1\76\65\0\1\77\42\0\1\100\56\0\1\101"+
+    "\34\0\1\102\55\0\1\103\45\0\1\104\52\0\1\105"+
+    "\40\0\1\106\16\0";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[1435];
+    int [] result = new int[1960];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -197,11 +208,11 @@ public class scanner implements java_cup.runtime.Scanner {
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
     "\1\0\1\11\3\1\4\11\2\1\1\11\1\1\1\11"+
-    "\5\1\2\11\1\0\1\11\3\0\1\1\1\0\1\11"+
-    "\5\1\1\11\1\0\5\1\1\11\10\1\11\0\1\11";
+    "\7\1\2\11\1\0\1\11\3\0\1\1\1\0\1\11"+
+    "\7\1\1\11\1\0\7\1\1\11\14\1\11\0\1\11";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[60];
+    int [] result = new int[70];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -709,114 +720,124 @@ public class scanner implements java_cup.runtime.Scanner {
                 yytext()+" NO pertenece al lenguaje"+ yyline+ yycolumn);
             }
           // fall through
-          case 23: break;
+          case 25: break;
           case 2:
             { 
             }
           // fall through
-          case 24: break;
+          case 26: break;
           case 3:
             { return new Symbol(sym.PAR1, yyline, yycolumn,yytext());
             }
           // fall through
-          case 25: break;
+          case 27: break;
           case 4:
             { return new Symbol(sym.PAR2, yyline, yycolumn,yytext());
             }
           // fall through
-          case 26: break;
+          case 28: break;
           case 5:
             { return new Symbol(sym.MAS, yyline, yycolumn,yytext());
             }
           // fall through
-          case 27: break;
+          case 29: break;
           case 6:
             { return new Symbol(sym.MENOS, yyline, yycolumn,yytext());
             }
           // fall through
-          case 28: break;
+          case 30: break;
           case 7:
             { return new Symbol(sym.ENTERO, yyline, yycolumn,yytext());
             }
           // fall through
-          case 29: break;
+          case 31: break;
           case 8:
             { return new Symbol(sym.FINCADENA, yyline, yycolumn,yytext());
             }
           // fall through
-          case 30: break;
+          case 32: break;
           case 9:
             { return new Symbol(sym.IGUAL, yyline, yycolumn,yytext());
             }
           // fall through
-          case 31: break;
+          case 33: break;
           case 10:
             { return new Symbol(sym.MAYOR_QUE, yyline, yycolumn,yytext());
             }
           // fall through
-          case 32: break;
+          case 34: break;
           case 11:
             { return new Symbol(sym.ID, yyline, yycolumn,yytext());
             }
           // fall through
-          case 33: break;
+          case 35: break;
           case 12:
             { return new Symbol(sym.LLAVE1, yyline, yycolumn,yytext());
             }
           // fall through
-          case 34: break;
+          case 36: break;
           case 13:
             { return new Symbol(sym.LLAVE2, yyline, yycolumn,yytext());
             }
           // fall through
-          case 35: break;
+          case 37: break;
           case 14:
             { String cadena = yytext();
     cadena = cadena.substring(1, cadena.length()-1);
     return new Symbol(sym.CADENA, yyline, yycolumn,cadena);
             }
           // fall through
-          case 36: break;
+          case 38: break;
           case 15:
             { return new Symbol(sym.IGUALDAD, yyline, yycolumn,yytext());
             }
           // fall through
-          case 37: break;
+          case 39: break;
           case 16:
             { return new Symbol(sym.IF, yyline, yycolumn,yytext());
             }
           // fall through
-          case 38: break;
+          case 40: break;
           case 17:
             { return new Symbol(sym.CHAR, yyline, yycolumn,yytext());
             }
           // fall through
-          case 39: break;
+          case 41: break;
           case 18:
             { return new Symbol(sym.DECIMAL, yyline, yycolumn,yytext());
             }
           // fall through
-          case 40: break;
+          case 42: break;
           case 19:
             { return new Symbol(sym.INT, yyline, yycolumn,yytext());
             }
           // fall through
-          case 41: break;
+          case 43: break;
           case 20:
             { return new Symbol(sym.ELSE, yyline, yycolumn,yytext());
             }
           // fall through
-          case 42: break;
+          case 44: break;
           case 21:
+            { return new Symbol(sym.BREAK, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 45: break;
+          case 22:
+            { return new Symbol(sym.WHILE, yyline, yycolumn,yytext());
+            }
+          // fall through
+          case 46: break;
+          case 23:
             { return new Symbol(sym.STRING, yyline, yycolumn,yytext());
             }
           // fall through
-          case 43: break;
-          case 22:
+          case 47: break;
+          case 24:
             { return new Symbol(sym.IMPRIMIR, yyline, yycolumn,yytext());
             }
           // fall through
-          case 44: break;
+          case 48: break;
           default:
             zzScanError(ZZ_NO_MATCH);
         }

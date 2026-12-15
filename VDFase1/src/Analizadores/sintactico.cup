@@ -20,7 +20,8 @@ import instrucciones.Asignacion;
 import instrucciones.Declaracion;
 import instrucciones.Imprimir;
 import instrucciones.If;
-
+import instrucciones.While;
+import instrucciones.Break;
 
 // Código del parser
 parser code {:
@@ -46,7 +47,7 @@ action code
 terminal String CADENA, ENTERO, DECIMAL,ID,CHAR;
 terminal STRING, INT;
 terminal MAS, MENOS,PAR1, PAR2, LLAVE1, LLAVE2, FINCADENA, MAYOR_QUE, IGUALDAD, IGUAL;
-terminal IMPRIMIR, IF, ELSE;
+terminal IMPRIMIR, IF, ELSE,WHILE, BREAK;
 terminal UMENOS;
 
 
@@ -55,6 +56,7 @@ nonterminal LinkedList<Instruccion> INICIO, INSTRUCCIONES;
 nonterminal Instruccion INSTRUCCION;
 nonterminal Instruccion EXPRESION;
 nonterminal Instruccion INS_IMPRIMIR,DECLARACION_VAR,ASIGNACION_VAR, INS_IF;
+nonterminal Instruccion INS_WHILE, INS_BREAK;
 nonterminal Tipo TIPOS;
 
 // Precedencia y asociatividad
@@ -75,8 +77,8 @@ INSTRUCCION ::= INS_IMPRIMIR:a FINCADENA       {:  RESULT=a;   :}
                 |DECLARACION_VAR:a FINCADENA   {:  RESULT=a;   :}
                 |ASIGNACION_VAR:a FINCADENA    {:  RESULT=a;   :}
                 |INS_IF:a                       {:  RESULT=a;   :}
-                //INST_FOR
-                //INS_WHILE
+                |INS_WHILE:a                       {:  RESULT=a;   :}
+                |INS_BREAK:a                    {:  RESULT=a;   :}
                 |error FINCADENA
                 
 ;
@@ -105,6 +107,10 @@ INS_IF::= IF PAR1 EXPRESION:a PAR2 LLAVE1 INSTRUCCIONES:b LLAVE2 {: RESULT =new 
 ;
 
 
+INS_WHILE::= WHILE PAR1 EXPRESION:a PAR2 LLAVE1 INSTRUCCIONES:b LLAVE2 {: RESULT =new While(a,b, aleft, aright); :}
+;
+INS_BREAK::=BREAK:a FINCADENA {: RESULT =new Break(aleft, aright); :}
+;
 EXPRESION ::= MENOS EXPRESION:a {: RESULT= new Aritmeticas(a, OperadoresAritmeticos.NEGACION, aleft, aright); :} %prec UMENOS
             |EXPRESION:a MAS EXPRESION:b {: RESULT= new Aritmeticas(a,b,OperadoresAritmeticos.SUMA, aleft, aright); :}
             | EXPRESION:a MENOS EXPRESION:b {: RESULT= new Aritmeticas(a,b,OperadoresAritmeticos.RESTA, aleft, aright); :}

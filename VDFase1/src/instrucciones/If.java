@@ -47,53 +47,40 @@ public class If extends Instruccion{
     @Override
     public Object interpretar(Arbol arbol, TablaSimbolo tabla){
         var cond_if=this.condicion.interpretar(arbol, tabla);
+        
         if(cond_if instanceof Errores){
             return cond_if;
         }
         if(this.condicion.tipo.getTipo() !=TipoDato.BOOLEANO){
-            return new Errores("semantico", "la condicion debe ser un bool", this.linea, this.columna);
+            return new Errores("semantico", "la condicion debe de ser booleana", this.linea, this.columna);
         }
-    
-        
         
         if( (boolean)cond_if){
             if(this.instruccionesIf != null){
-                var entornoIf=new TablaSimbolo(tabla);
-                
+                var entornoIf = new TablaSimbolo(tabla);
                 for(var i:this.instruccionesIf){
-                    if(i ==null) continue;
+                    if(i == null) continue;
                     var resultadoIf= i.interpretar(arbol, entornoIf);
-                    
-                    if(resultadoIf instanceof Errores ){
+                    if(resultadoIf instanceof Errores || resultadoIf instanceof Break){
                         return resultadoIf;
                     }
                 }
-                
-                
-                
-                
             }
         }else{
-            
             if(this.instruccionesElse != null){
-                var entornoElse=new TablaSimbolo(tabla);
-                
-                for(var j: this.instruccionesElse){
-                    if(j== null) continue;
+                var entornoElse = new TablaSimbolo(tabla);
+                for (var j:this.instruccionesElse){
+                    if(j == null) continue;
                     var resultadoElse=j.interpretar(arbol, entornoElse);
-                    
-                    if(resultadoElse instanceof Errores){
+                    if(resultadoElse instanceof Errores || resultadoElse instanceof Break){
                         return resultadoElse;
                     }
-                    
                 }
-                
             }
-            
         }
-        
         return null;
- 
     }
- 
+    
+    
+    
 }
