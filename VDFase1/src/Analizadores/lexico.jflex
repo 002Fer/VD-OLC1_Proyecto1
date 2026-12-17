@@ -55,6 +55,7 @@ IF= "if"
 ELSE= "else"
 BREAK= "break"
 WHILE= "while"
+FOR= "FOR"
 
 // Definiciones de comentarios
 COMENTARIO_SIMPLE = "//"[^\n]*
@@ -75,6 +76,7 @@ COMENTARIO_MULTILINEA = "/*"([^*]|\*+[^*/])*"*"+"/"
 <YYINITIAL> {ELSE} {return new Symbol(sym.ELSE, yyline, yycolumn,yytext());}
 <YYINITIAL> {BREAK} {return new Symbol(sym.BREAK, yyline, yycolumn,yytext());}
 <YYINITIAL> {WHILE} {return new Symbol(sym.WHILE, yyline, yycolumn,yytext());}
+<YYINITIAL> {FOR} {return new Symbol(sym.FOR, yyline, yycolumn,yytext());}
 
 //Expresiones regulares
 <YYINITIAL> {ID} {return new Symbol(sym.ID, yyline, yycolumn,yytext());}

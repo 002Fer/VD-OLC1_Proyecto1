@@ -19,7 +19,7 @@ public class sym {
   public static final int DECIMAL = 4;
   public static final int IMPRIMIR = 19;
   public static final int MAYOR_QUE = 16;
-  public static final int UMENOS = 24;
+  public static final int UMENOS = 25;
   public static final int IF = 20;
   public static final int ID = 5;
   public static final int IGUALDAD = 17;
@@ -32,6 +32,7 @@ public class sym {
   public static final int PAR1 = 11;
   public static final int LLAVE1 = 13;
   public static final int ENTERO = 3;
+  public static final int FOR = 24;
   public static final int MAS = 9;
   public static final String[] terminalNames = new String[] {
   "EOF",
@@ -58,6 +59,7 @@ public class sym {
   "ELSE",
   "WHILE",
   "BREAK",
+  "FOR",
   "UMENOS"
   };
 }
