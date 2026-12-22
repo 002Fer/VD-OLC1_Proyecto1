@@ -9,6 +9,10 @@ import Analizadores.parser;
 import Analizadores.scanner;
 import abstracto.Instruccion;
 import excepciones.Errores;
+import instrucciones.Asignacion;
+import instrucciones.Declaracion;
+import instrucciones.Llamada;
+import instrucciones.Metodo;
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -239,13 +243,41 @@ public class Interfaz extends javax.swing.JFrame {
             if (resultado != null && resultado.value != null) {
                 var ast = new Arbol((LinkedList<Instruccion>) resultado.value);
                 var tabla = ast.getTablaGlobal();
+
+                // Primera pasada: registrar metodos y funciones
                 for (var instruccion : ast.getInstrucciones()) {
                     if (instruccion == null) continue;
-                    var res = instruccion.interpretar(ast, tabla);
-                    if (res instanceof Errores) {
-                        System.out.println(res);
+                    if (instruccion instanceof Metodo metodo) {
+                        if (ast.getFuncion(metodo.id) != null) {
+                            System.out.println(new Errores("SEMANTICO", "La funcion '" + metodo.id + "' ya existe", metodo.linea, metodo.columna));
+                        } else {
+                            ast.addFunciones(metodo);
+                        }
                     }
                 }
+
+                // Segunda pasada: ejecutar declaraciones y asignaciones globales
+                for (var instruccion : ast.getInstrucciones()) {
+                    if (instruccion == null || instruccion instanceof Metodo) continue;
+                    if (instruccion instanceof Declaracion || instruccion instanceof Asignacion) {
+                        var res = instruccion.interpretar(ast, tabla);
+                        if (res instanceof Errores) {
+                            System.out.println(res);
+                        }
+                    }
+                }
+                
+                // Tercera pasada: ejecutar el metodo principal Main
+                if (ast.getFuncion("Main") == null) {
+                    System.out.println(new Errores("SEMANTICO", "No se encontro el metodo Main", 0, 0));
+                } else {
+                    var llamadaMain = new Llamada("Main", new LinkedList<>(), 0, 0);
+                    var resMain = llamadaMain.interpretar(ast, tabla);
+                    if (resMain instanceof Errores) {
+                        System.out.println(resMain);
+                    }
+                }
+                
                 jTextArea2.append(ast.getConsola());
                 jTextArea2.setCaretPosition(jTextArea2.getDocument().getLength());
             }

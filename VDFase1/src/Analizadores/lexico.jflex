@@ -24,17 +24,21 @@ import java_cup.runtime.Symbol;
 %full
 //%debug
 
-
 // definir los simbolos del sistema
 PAR1 = "("
 PAR2 = ")"
 LLAVE1="{"
 LLAVE2="}"
 FINCADENA = ";"
+COMA = ","
+DOSPUNTOS = ":"
 IGUALDAD= "=="
 MAYOR_QUE= ">"
-IGUAL= "="
+IGUAL="="
 
+INT="int"
+STRING="string"
+VOID="void"
 MAS = "+"
 MENOS = "-"
 
@@ -49,13 +53,13 @@ CHAR = \'(\\.|[^\\'])\'
 
 // palabras reservadas
 IMPRIMIR="Console.Writeline"
-INT="int"
-STRING="string"
-IF= "if"
-ELSE= "else"
-BREAK= "break"
-WHILE= "while"
-FOR= "FOR"
+IF="if"
+ELSE="else"
+WHILE="while"
+BREAK="break"
+SWITCH="switch"
+CASE="case"
+DEFAULT="default"
 
 // Definiciones de comentarios
 COMENTARIO_SIMPLE = "//"[^\n]*
@@ -67,16 +71,18 @@ COMENTARIO_MULTILINEA = "/*"([^*]|\*+[^*/])*"*"+"/"
 
 <YYINITIAL> {COMENTARIO_SIMPLE} {} // Ignorar comentarios de una línea
 <YYINITIAL> {COMENTARIO_MULTILINEA} {} // Ignorar comentarios multilínea
-//palabras reservadas
+
 <YYINITIAL> {IMPRIMIR} {return new Symbol(sym.IMPRIMIR, yyline, yycolumn,yytext());}
 <YYINITIAL> {INT} {return new Symbol(sym.INT, yyline, yycolumn,yytext());}
 <YYINITIAL> {STRING} {return new Symbol(sym.STRING, yyline, yycolumn,yytext());}
-
+<YYINITIAL> {VOID} {return new Symbol(sym.VOID, yyline, yycolumn,yytext());}
 <YYINITIAL> {IF} {return new Symbol(sym.IF, yyline, yycolumn,yytext());}
 <YYINITIAL> {ELSE} {return new Symbol(sym.ELSE, yyline, yycolumn,yytext());}
-<YYINITIAL> {BREAK} {return new Symbol(sym.BREAK, yyline, yycolumn,yytext());}
 <YYINITIAL> {WHILE} {return new Symbol(sym.WHILE, yyline, yycolumn,yytext());}
-<YYINITIAL> {FOR} {return new Symbol(sym.FOR, yyline, yycolumn,yytext());}
+<YYINITIAL> {BREAK} {return new Symbol(sym.BREAK, yyline, yycolumn,yytext());}
+<YYINITIAL> {SWITCH} {return new Symbol(sym.SWITCH, yyline, yycolumn,yytext());}
+<YYINITIAL> {CASE} {return new Symbol(sym.CASE, yyline, yycolumn,yytext());}
+<YYINITIAL> {DEFAULT} {return new Symbol(sym.DEFAULT, yyline, yycolumn,yytext());}
 
 //Expresiones regulares
 <YYINITIAL> {ID} {return new Symbol(sym.ID, yyline, yycolumn,yytext());}
@@ -104,10 +110,14 @@ COMENTARIO_MULTILINEA = "/*"([^*]|\*+[^*/])*"*"+"/"
 <YYINITIAL> {LLAVE1}      {return new Symbol(sym.LLAVE1, yyline, yycolumn,yytext());}
 <YYINITIAL> {LLAVE2}      {return new Symbol(sym.LLAVE2, yyline, yycolumn,yytext());}
 <YYINITIAL> {FINCADENA}   {return new Symbol(sym.FINCADENA, yyline, yycolumn,yytext());}
+<YYINITIAL> {COMA}        {return new Symbol(sym.COMA, yyline, yycolumn,yytext());}
+<YYINITIAL> {DOSPUNTOS}   {return new Symbol(sym.DOSPUNTOS, yyline, yycolumn,yytext());}
 
 <YYINITIAL> {IGUALDAD}      {return new Symbol(sym.IGUALDAD, yyline, yycolumn,yytext());}
 <YYINITIAL> {MAYOR_QUE}   {return new Symbol(sym.MAYOR_QUE, yyline, yycolumn,yytext());}
+
 <YYINITIAL> {IGUAL}   {return new Symbol(sym.IGUAL, yyline, yycolumn,yytext());}
+
 <YYINITIAL> {BLANCOS}   {}
 <YYINITIAL> . {
                System.out.println("El caracter "+

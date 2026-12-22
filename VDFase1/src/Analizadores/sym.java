@@ -8,32 +8,37 @@ package Analizadores;
 /** CUP generated class containing symbol constants. */
 public class sym {
   /* terminals */
-  public static final int MENOS = 10;
-  public static final int ELSE = 21;
+  public static final int MENOS = 11;
+  public static final int ELSE = 24;
+  public static final int DOSPUNTOS = 18;
   public static final int CADENA = 2;
-  public static final int IGUAL = 18;
-  public static final int INT = 8;
-  public static final int WHILE = 22;
+  public static final int IGUAL = 21;
+  public static final int INT = 7;
+  public static final int WHILE = 25;
   public static final int CHAR = 6;
-  public static final int FINCADENA = 15;
+  public static final int FINCADENA = 16;
   public static final int DECIMAL = 4;
-  public static final int IMPRIMIR = 19;
-  public static final int MAYOR_QUE = 16;
-  public static final int UMENOS = 25;
-  public static final int IF = 20;
+  public static final int IMPRIMIR = 22;
+  public static final int SWITCH = 27;
+  public static final int MAYOR_QUE = 19;
+  public static final int UMENOS = 30;
+  public static final int IF = 23;
   public static final int ID = 5;
-  public static final int IGUALDAD = 17;
-  public static final int STRING = 7;
+  public static final int IGUALDAD = 20;
+  public static final int COMA = 17;
+  public static final int STRING = 8;
   public static final int EOF = 0;
-  public static final int BREAK = 23;
+  public static final int BREAK = 26;
+  public static final int CASE = 28;
   public static final int error = 1;
-  public static final int PAR2 = 12;
-  public static final int LLAVE2 = 14;
-  public static final int PAR1 = 11;
-  public static final int LLAVE1 = 13;
+  public static final int PAR2 = 13;
+  public static final int LLAVE2 = 15;
+  public static final int PAR1 = 12;
+  public static final int LLAVE1 = 14;
+  public static final int DEFAULT = 29;
   public static final int ENTERO = 3;
-  public static final int FOR = 24;
-  public static final int MAS = 9;
+  public static final int VOID = 9;
+  public static final int MAS = 10;
   public static final String[] terminalNames = new String[] {
   "EOF",
   "error",
@@ -42,8 +47,9 @@ public class sym {
   "DECIMAL",
   "ID",
   "CHAR",
-  "STRING",
   "INT",
+  "STRING",
+  "VOID",
   "MAS",
   "MENOS",
   "PAR1",
@@ -51,6 +57,8 @@ public class sym {
   "LLAVE1",
   "LLAVE2",
   "FINCADENA",
+  "COMA",
+  "DOSPUNTOS",
   "MAYOR_QUE",
   "IGUALDAD",
   "IGUAL",
@@ -59,7 +67,9 @@ public class sym {
   "ELSE",
   "WHILE",
   "BREAK",
-  "FOR",
+  "SWITCH",
+  "CASE",
+  "DEFAULT",
   "UMENOS"
   };
 }

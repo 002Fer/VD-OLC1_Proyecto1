@@ -7,6 +7,7 @@ package simbolo;
 import java.util.LinkedList;
 import abstracto.Instruccion;
 import excepciones.Errores;
+import instrucciones.Metodo;
 
 /**
  *
@@ -14,6 +15,7 @@ import excepciones.Errores;
  */
 public class Arbol {
     private LinkedList<Instruccion> instrucciones;
+    private LinkedList<Instruccion> funciones;
     private String consola;
     private TablaSimbolo tablaGlobal;
     private LinkedList<Errores> errores;
@@ -21,6 +23,7 @@ public class Arbol {
     
     public Arbol(LinkedList<Instruccion> instrucciones) {
         this.instrucciones = instrucciones;
+        this.funciones = new LinkedList<>();
         this.tablaGlobal = new TablaSimbolo();
         this.errores = new LinkedList<>();
         this.consola="";
@@ -61,6 +64,27 @@ public class Arbol {
         this.consola += valor + "\n";
         //console.Writeln 
         
+    }
+
+    public LinkedList<Instruccion> getFunciones() {
+        return funciones;
+    }
+
+    public void setFunciones(LinkedList<Instruccion> funciones) {
+        this.funciones = funciones;
+    }
+    
+    public void addFunciones(Instruccion funcion){
+        this.funciones.add(funcion);
+    }
+    
+    public Instruccion getFuncion(String id){
+        for(Instruccion i:this.funciones){
+            if(i instanceof Metodo metodo && metodo.id.equals(id)){
+                return i;
+            }
+        }
+        return null;
     }
     
     
