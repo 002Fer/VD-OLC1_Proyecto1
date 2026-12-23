@@ -24,5 +24,17 @@ public  abstract class Instruccion {
     }
     
      public abstract Object interpretar(Arbol arbol, TablaSimbolo tabla);
+     
+     
+     public String generarast(Arbol arbol, String anterior){
+         String nodo = arbol.getContador();
+          return nodo + " [label=\"" + this.getClass().getSimpleName() + "\"];\n"
+         + anterior + " -> " + nodo + ";\n";
+          
+          /*
+          n1 [label="Metodo"];
+          n0 -> n1;
+          */
+     }
            
 }

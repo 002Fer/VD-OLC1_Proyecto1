@@ -25,4 +25,13 @@ public class Nativo extends Instruccion {
     public Object interpretar(Arbol arbol, TablaSimbolo tabla){
         return this.valor;
     }
+    
+    @Override
+    public String generarast(Arbol arbol, String anterior){
+        String nodo=arbol.getContador();
+        String texto=String.valueOf(this.valor).replace("\"", "\\\"");
+        return nodo + " [label=\"" + texto + "\"];\n"
+             + anterior + " -> " + nodo + ";\n";
+                
+    }
 }

@@ -133,6 +133,16 @@ public class Relacionales extends Instruccion {
         }
         
         }
+        
+        @Override
+        public String generarast(Arbol arbol, String anterior) {
+        String nodo = arbol.getContador();
+        String res = nodo + " [label=\"" + this.operacion + "\"];\n"
+                   + anterior + " -> " + nodo + ";\n";
+        res += this.operador1.generarast(arbol, nodo);
+        res += this.operador2.generarast(arbol, nodo);
+        return res;
+    }
     
 
 

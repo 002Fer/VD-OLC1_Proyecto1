@@ -19,6 +19,7 @@ public class Arbol {
     private String consola;
     private TablaSimbolo tablaGlobal;
     private LinkedList<Errores> errores;
+    private int contador;
     //tablaFunciones
     
     public Arbol(LinkedList<Instruccion> instrucciones) {
@@ -26,6 +27,7 @@ public class Arbol {
         this.funciones = new LinkedList<>();
         this.tablaGlobal = new TablaSimbolo();
         this.errores = new LinkedList<>();
+        this.contador = 0;
         this.consola="";
     }
 
@@ -85,6 +87,40 @@ public class Arbol {
             }
         }
         return null;
+    }
+    public String getContador(){
+        this.contador++;
+        return "n"+ this.contador;
+        //n0
+        //n1
+    }
+    
+    public String generarAST(){
+        /*
+        digraph AST {
+        node [shape=box, style=filled, fillcolor="#EFEFEF"];
+        n0 [label="INICIO"];
+        }
+        
+        */
+        
+        this.contador=0;
+        StringBuilder dot=new StringBuilder();
+        dot.append("digraph AST {\n");
+        dot.append("node [shape=box, style=filled, fillcolor=\"#27F5B7\"];\n");
+        dot.append("n0 [label=\"INICIO\"];\n");
+        
+        if(this.instrucciones != null ){
+            for(var i: this.instrucciones){
+                if(i==null) continue;
+                
+                dot.append(i.generarast(this, "n0"));
+            }
+        }
+        dot.append("}\n");
+        return dot.toString();
+        
+                
     }
     
     

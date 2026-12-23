@@ -183,6 +183,21 @@ public class Aritmeticas extends Instruccion {
             }
         }
     }
+        
+    @Override
+    public String generarast(Arbol arbol, String anterior){
+        String nodo=arbol.getContador();
+        String res = nodo + " [label=\"" + this.operacion + "\"];\n"
+                   + anterior + " -> " + nodo + ";\n";
+        
+        if (this.opUnico != null) {
+            res += this.opUnico.generarast(arbol, nodo);
+        } else {
+            res += this.operador1.generarast(arbol, nodo);
+            res += this.operador2.generarast(arbol, nodo);
+        }
+        return res;
+    }
     
 
 

@@ -51,6 +51,21 @@ public class Asignacion extends Instruccion {
          variable.setValor(newValor);
          return null;
     }
+    @Override
+    public String generarast(Arbol arbol, String anterior) {
+        String nodo = arbol.getContador();
+        String nodoId = arbol.getContador();
+
+        StringBuilder res = new StringBuilder();
+        res.append(nodo).append(" [label=\"ASIGNACION\"];\n");
+        res.append(anterior).append(" -> ").append(nodo).append(";\n");
+
+        res.append(nodoId).append(" [label=\"").append(this.id).append("\"];\n");
+        res.append(nodo).append(" -> ").append(nodoId).append(";\n");
+
+        res.append(this.valor.generarast(arbol, nodo));
+        return res.toString();
+    }
     
     
 }

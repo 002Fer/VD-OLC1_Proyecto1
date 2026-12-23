@@ -22,6 +22,8 @@ import java.io.OutputStream;
 import java.io.PrintStream;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.LinkedList;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -279,6 +281,9 @@ public class Interfaz extends javax.swing.JFrame {
                 }
                 
                 jTextArea2.append(ast.getConsola());
+                String dot=ast.generarAST();
+                Files.writeString(Path.of("ast.dot"), dot, StandardCharsets.UTF_8);
+                jTextArea2.append("\n--- AST (.dot) ---\n" + dot);
                 jTextArea2.setCaretPosition(jTextArea2.getDocument().getLength());
             }
 

@@ -35,6 +35,15 @@ public class Imprimir extends Instruccion{
         return null;
     }
     
+    @Override
+    public String generarast(Arbol arbol, String anterior) {
+        String nodo = arbol.getContador();
+        String res = nodo + " [label=\"IMPRIMIR\"];\n"
+                   + anterior + " -> " + nodo + ";\n";
+        res += this.expresion.generarast(arbol, nodo);
+        return res;
+    }
+    
     
     
     

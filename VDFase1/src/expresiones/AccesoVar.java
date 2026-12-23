@@ -36,5 +36,14 @@ public class AccesoVar extends Instruccion{
         return valor.getValor();
     }
     
+    @Override
+    public String generarast(Arbol arbol, String anterior){
+        String nodo =arbol.getContador();
+        return nodo + " [label=\"ID: " + this.id + "\"];\n"
+             + anterior + " -> " + nodo + ";\n";
+    }
+    
+    
+    
     
 }

@@ -55,6 +55,28 @@ public class Declaracion extends Instruccion{
         
         return null;
     }
+    @Override
+    public String generarast(Arbol arbol, String anterior) {
+        String nodo = arbol.getContador();
+        String nodoTipo = arbol.getContador();
+        String nodoId = arbol.getContador();
+
+        StringBuilder res = new StringBuilder();
+        res.append(nodo).append(" [label=\"DECLARACION\"];\n");
+        res.append(anterior).append(" -> ").append(nodo).append(";\n");
+
+        res.append(nodoTipo).append(" [label=\"").append(this.tipo.getTipo()).append("\"];\n");
+        res.append(nodo).append(" -> ").append(nodoTipo).append(";\n");
+
+        res.append(nodoId).append(" [label=\"").append(this.id).append("\"];\n");
+        res.append(nodo).append(" -> ").append(nodoId).append(";\n");
+
+        if (this.valor != null) {
+            res.append(this.valor.generarast(arbol, nodo));
+        }
+
+        return res.toString();
+    }
     
     
     
